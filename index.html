@@ -155,13 +155,27 @@
         <button data-icon="close" aria-label="Close mutation editor" autofocus></button>
       </div>
       <div class="editor-body">
+        <div id="build-library" hidden>
+          <label for="saved-builds">Saved builds</label>
+          <div class="build-controls">
+            <select id="saved-builds"></select>
+            <button id="delete-build" type="button" aria-label="Delete saved build" title="Delete saved build" data-icon="trash"></button>
+          </div>
+        </div>
         <p>Pick up to three mutations. Options match the dinosaur’s diet and known slot rules.</p>
         <div id="mutation-slots"></div>
         <div id="mutation-preview" aria-live="polite"></div>
       </div>
-      <div class="editor-actions">
-        <button id="reset-mutations">Reset mutations</button>
-        <button id="finish-mutations">Done</button>
+      <div class="editor-footer">
+        <form id="build-form" class="build-controls">
+          <input id="build-name" type="text" aria-label="Build name" placeholder="Name this build" maxlength="48" autocomplete="off" required />
+          <button type="submit" class="compare-button" id="save-build">Save build</button>
+        </form>
+        <div id="build-status" role="status"></div>
+        <div class="editor-actions">
+          <button id="reset-mutations">Reset mutations</button>
+          <button id="finish-mutations">Done</button>
+        </div>
       </div>
     </dialog>
   </body>

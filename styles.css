@@ -1237,7 +1237,8 @@ small.baseline {
 .slot {
   margin: 16px 0;
 }
-.slot label {
+.slot label,
+#build-library label {
   display: flex;
   align-items: baseline;
   gap: 10px;
@@ -1250,7 +1251,9 @@ small.baseline {
   font-weight: 500;
   font-size: 12px;
 }
-.slot select {
+.slot select,
+.build-controls select,
+#build-name {
   display: block;
   width: 100%;
   height: 42px;
@@ -1294,17 +1297,59 @@ small.baseline {
 #mutation-preview small {
   font-size: 12px;
 }
-.editor-actions {
+#build-library {
+  margin-bottom: 16px;
+}
+.build-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.build-controls select,
+#build-name {
+  min-width: 0;
+  flex: 1;
+}
+#build-name {
+  padding: 0 10px;
+}
+#build-name:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+#delete-build {
+  height: 42px;
+  width: 42px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  color: var(--rust);
+}
+#delete-build:enabled:hover {
+  background: #fcebe0;
+}
+#build-status {
+  font-size: 12px;
+  color: var(--sub);
+  margin: 6px 0 10px;
+}
+.editor-footer {
   position: sticky;
   bottom: 0;
+  padding: 12px clamp(14px, 4vw, 22px);
+  background: var(--card);
+  border-top: 1px solid var(--line);
+}
+.editor-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 22px;
-  background: var(--card);
-  border-top: 1px solid var(--line);
   font-size: 14px;
   font-weight: 650;
+}
+@media (max-height: 540px) {
+  .editor-footer {
+    position: static;
+  }
 }
 #finish-mutations {
   background: var(--ink);

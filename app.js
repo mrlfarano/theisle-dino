@@ -1,5 +1,6 @@
 const $ = (selector) => document.querySelector(selector);
 const icons = {
+  trash: '<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>',
   link: '<path d="m9 15 6-6m-4-2 3-3a5 5 0 0 1 7 7l-3 3m-5 3-3 3a5 5 0 0 1-7-7l3-3"/>',
   check: '<path d="m4 12 5 5L20 6" stroke-width="2.5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
@@ -50,7 +51,12 @@ const editor = $('#mutation-editor');
 const builds = new Map();
 const emptyBuild = [null, null, null];
 const buildFor = (d) => builds.get(d.id) || emptyBuild;
-let editing, growthBySlot;
+const mutationSlots = $('#mutation-slots');
+const savedBuilds = $('#saved-builds');
+const buildName = $('#build-name');
+const buildStatus = $('#build-status');
+const libraryKey = (d) => `isle-atlas:builds:${d.id}`;
+let editing, growthBySlot, library;
 const tray = $('#comparison-tray');
 const picks = $('#picks');
 const sort = $('#sort');
@@ -411,10 +417,96 @@ function mutationControl(d) {
     ${chosen.length ? `<ul class="effects">${selections}</ul>` : ''}`;
 }
 
+function readLibrary(d) {
+  return JSON.parse(localStorage.getItem(libraryKey(d))) || { active: null, items: [] };
+}
+
+function storeLibrary(items, active) {
+  const next = { items, active };
+  try {
+    if (items.length) localStorage.setItem(libraryKey(editing), JSON.stringify(next));
+    else localStorage.removeItem(libraryKey(editing));
+  } catch (error) {
+    if (error.name !== 'QuotaExceededError' && error.name !== 'SecurityError') throw error;
+    buildStatus.textContent = 'Could not save changes. Check browser storage settings and free space.';
+    return false;
+  }
+  library = next;
+  return true;
+}
+
+function currentSlots() {
+  return buildFor(editing).map((m) => m?.id || '');
+}
+
+function matchingBuild() {
+  const name = buildName.value.trim().toLowerCase();
+  return library.items.find((item) => item.name.toLowerCase() === name);
+}
+
+function updateSaveButton() {
+  const existing = matchingBuild();
+  const button = $('#save-build');
+  button.textContent = existing ? 'Update build' : 'Save build';
+  button.disabled = !buildName.value.trim() || !builds.has(editing.id);
+}
+
+function showLibrary(name, message) {
+  $('#build-library').hidden = !library.items.length;
+  savedBuilds.replaceChildren(new Option('Load a saved build…', ''));
+  savedBuilds.options[0].disabled = true;
+  for (const item of library.items) savedBuilds.add(new Option(item.name, item.name));
+  savedBuilds.value = name;
+  $('#delete-build').disabled = !name;
+  buildName.value = name;
+  buildStatus.textContent = message;
+  updateSaveButton();
+}
+
+function saveBuild(event) {
+  event.preventDefault();
+  const name = buildName.value.trim();
+  const existing = matchingBuild();
+  if (existing && existing.name !== savedBuilds.value && !confirm(`Replace “${existing.name}” for ${editing.name}?`)) return;
+  const entry = { name, slots: currentSlots() };
+  const items = existing
+    ? library.items.map((item) => item === existing ? entry : item)
+    : [...library.items, entry];
+  if (storeLibrary(items, name)) {
+    showLibrary(name, existing ? 'Build updated in this browser.' : 'Build saved in this browser.');
+  }
+}
+
+function loadSavedBuild() {
+  const item = library.items.find((item) => item.name === savedBuilds.value);
+  if (!storeLibrary(library.items, item.name)) {
+    savedBuilds.value = '';
+    $('#delete-build').disabled = true;
+    return;
+  }
+  setBuild(editing, item.slots);
+  showLibrary(item.name, 'Build loaded. Change the name to save a copy.');
+  updateEditor();
+}
+
+function deleteBuild() {
+  const name = savedBuilds.value;
+  if (!confirm(`Delete “${name}” for ${editing.name}?`)) return;
+  const items = library.items.filter((item) => item.name !== name);
+  if (storeLibrary(items, name === library.active ? null : library.active)) {
+    showLibrary('', 'Build deleted. The current slots are still available to edit.');
+  }
+}
+
 function openEditor(d) {
   editing = d;
+  library = readLibrary(d);
+  const active = library.items.find((item) => item.name === library.active);
+  const ids = currentSlots();
+  const applied = active && active.slots.every((id, i) => id === ids[i]);
+  showLibrary(applied ? active.name : '', applied ? 'Change the name to save a copy.' : 'Builds are saved in this browser.');
   $('#editor-name').textContent = `${d.name} mutations`;
-  $('#mutation-slots').innerHTML = emptyBuild.map((_, index) => {
+  mutationSlots.innerHTML = emptyBuild.map((_, index) => {
     const slot = index + 1;
     const options = mutations.filter((m) => eligible(d, m, slot));
     const groups = [false, true].map((hidden) => {
@@ -438,7 +530,7 @@ function updateEditor() {
   if (comparison.open) syncComparisonUrl();
   const build = buildFor(editing);
   $('#reset-mutations').disabled = !build.some(Boolean);
-  editor.querySelectorAll('select').forEach((select, i) => {
+  mutationSlots.querySelectorAll('select').forEach((select, i) => {
     const m = build[i];
     select.value = m?.id || '';
     for (const option of select.options) {
@@ -645,13 +737,26 @@ function connectControls() {
   window.addEventListener('hashchange', displayPage);
   $('#compare').onclick = $('#compare-picks').onclick = () => showComparison();
   copyLink.onclick = copyComparisonLink;
-  editor.onchange = () => {
-    const choices = [...editor.querySelectorAll('select')].map((select) => select.value);
+  $('#build-form').onsubmit = saveBuild;
+  savedBuilds.onchange = loadSavedBuild;
+  $('#delete-build').onclick = deleteBuild;
+  buildName.oninput = () => {
+    updateSaveButton();
+    buildStatus.textContent = matchingBuild() ? 'Updating replaces the saved slots.' : 'Builds are saved in this browser.';
+  };
+  mutationSlots.onchange = () => {
+    const choices = [...mutationSlots.querySelectorAll('select')].map((select) => select.value);
     setBuild(editing, choices);
+    savedBuilds.value = '';
+    $('#delete-build').disabled = true;
+    buildStatus.textContent = 'Unsaved changes. Done applies them for this visit.';
+    updateSaveButton();
     updateEditor();
   };
   $('#reset-mutations').onclick = () => {
+    if (library.active && !storeLibrary(library.items, null)) return;
     builds.delete(editing.id);
+    showLibrary('', 'Slots cleared. Saved builds are unchanged.');
     updateEditor();
   };
   editor.onclick = (event) => {
@@ -772,7 +877,12 @@ async function start() {
   mutations = traits.mutations;
   growthBySlot = traits.slotGrowthPercent;
   mutationSource = traits.source.url;
-  for (const d of dinosaurs) addDinosaur.add(new Option(d.name, d.id));
+  for (const d of dinosaurs) {
+    addDinosaur.add(new Option(d.name, d.id));
+    const { items, active } = readLibrary(d);
+    const preset = items.find((item) => item.name === active);
+    if (preset) setBuild(d, preset.slots);
+  }
   restriction.add(new Option('Restrictions', ''));
   restriction.add(new Option('Unrestricted', 'Unrestricted'));
   for (const value of new Set(mutations.map((item) => item.restriction).filter(Boolean))) {
