@@ -1,0 +1,1386 @@
+{
+  "extractedOn": "2026-12-24",
+  "indexUrl": "https://www.theisle-game.com/sitemap.en-US.4seo.1.xml",
+  "notes": [
+    "Fan-reported values, not official game data. English stats are supplemented by German profiles where noted.",
+    "Equal min and max indicate a single reported value. A null max indicates a lower bound. A null stat is not provided.",
+    "Bite force is in source units; only some profiles specify Newton."
+  ],
+  "dinosaurs": [
+    {
+      "id": "triceratops-trike",
+      "name": "Triceratops / Trike",
+      "diet": "herbivore",
+      "weightKg": 9500,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 24.6,
+        "max": 24.6
+      },
+      "biteForce": {
+        "min": 600,
+        "max": 600
+      },
+      "packLimit": 2,
+      "growthMinutes": null,
+      "eggsPerNest": null,
+      "additionalStats": {
+        "branch": "Hordetesting",
+        "asOf": "2025-03-16"
+      },
+      "notes": [
+        "Weight unit inferred as kg. Both profiles mark growth time and egg count as tbd."
+      ],
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/herbivores/triceratops-trike",
+          "modifiedAt": "2025-03-17T16:26:26Z",
+          "raw": {
+            "weight": "9500",
+            "speed": "24,6 km/h",
+            "biteForce": "600 Newton",
+            "packLimit": "2",
+            "growthTime": "tbd",
+            "eggsPerNest": "tbd"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/triceratops-the-isle.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/trike-background.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/pflanzenfresser/triceratops",
+          "modifiedAt": "2025-03-16T16:33:49Z",
+          "raw": {
+            "weight": "9500",
+            "speed": "24,6 km/h",
+            "biteForce": "600 Newton",
+            "packLimit": "2",
+            "growthTime": "tbd",
+            "eggsPerNest": "tbd"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/triceratops-the-isle.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/trike-background.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/triceratops-trike.jpg",
+        "background": "images/dinosaurs/triceratops-trike-background.jpg"
+      }
+    },
+    {
+      "id": "diabloceratops",
+      "name": "Diabloceratops",
+      "diet": "herbivore",
+      "weightKg": 3000,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 36,
+        "max": 36
+      },
+      "biteForce": {
+        "min": 275,
+        "max": 275
+      },
+      "packLimit": 6,
+      "growthMinutes": {
+        "min": 210,
+        "max": null
+      },
+      "eggsPerNest": 6,
+      "additionalStats": {
+        "runningAttack": {
+          "knockdownBelowTargetToAttackerWeightRatio": 2,
+          "stunAboveTargetToAttackerWeightRatio": 2,
+          "reportedTargetWeightLimitKg": 6000
+        },
+        "attackPointsPerAttack": 1,
+        "attackPointRecoverySeconds": 30
+      },
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/herbivores/diabloceratops",
+          "modifiedAt": "2025-02-09T16:19:14Z",
+          "raw": {
+            "weight": "3000 kg",
+            "speed": "36 km/h",
+            "biteForce": "275 Newton",
+            "packLimit": "6",
+            "growthTime": "3h 30 min and more",
+            "eggsPerNest": "6"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/maiasaurus/diabloceratops.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/maiasaurus/diabloceratops-wide.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/pflanzenfresser/diabloceratops",
+          "modifiedAt": "2025-02-12T08:25:40Z",
+          "raw": {
+            "weight": "3000 kg",
+            "speed": "36 km/h",
+            "biteForce": "275 Newton",
+            "packLimit": "6",
+            "growthTime": "bis zu 3 Std. 30 Minuten und mehr",
+            "eggsPerNest": "6"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/maiasaurus/diabloceratops.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/maiasaurus/diabloceratops-wide.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/diabloceratops.jpg",
+        "background": "images/dinosaurs/diabloceratops-background.jpg"
+      }
+    },
+    {
+      "id": "maiasaurus",
+      "name": "Maiasaurus",
+      "diet": "herbivore",
+      "weightKg": 3700,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 46.9,
+        "max": 46.9
+      },
+      "biteForce": {
+        "min": 40,
+        "max": 40
+      },
+      "packLimit": 9,
+      "growthMinutes": {
+        "min": 150,
+        "max": 300
+      },
+      "eggsPerNest": 6,
+      "additionalStats": {
+        "bipedStationaryOrWalkingClawArcDegrees": 360
+      },
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/herbivores/maiasaurus",
+          "modifiedAt": "2025-02-09T16:20:09Z",
+          "raw": {
+            "weight": "3700 kg",
+            "speed": "46,9 km/h",
+            "biteForce": "40 Newton",
+            "packLimit": "9",
+            "growthTime": "2 h 30 min - 5 h",
+            "eggsPerNest": "6"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/maiasaurus/maiasaurus-1.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/maiasaurus/maiasaurus-2.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/pflanzenfresser/maiasaurus",
+          "modifiedAt": "2025-02-12T08:25:59Z",
+          "raw": {
+            "weight": "3700 kg",
+            "speed": "46,9 km/h",
+            "biteForce": "40 Newton",
+            "packLimit": "9",
+            "growthTime": "2 Std. 30 min bis 5 Std.",
+            "eggsPerNest": "6"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/maiasaurus/maiasaurus-1.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/maiasaurus/maiasaurus-2.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/maiasaurus.jpg",
+        "background": "images/dinosaurs/maiasaurus-background.jpg"
+      }
+    },
+    {
+      "id": "pachycephalosaurus",
+      "name": "Pachycephalosaurus",
+      "diet": "herbivore",
+      "weightKg": 500,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 41.8,
+        "max": 41.8
+      },
+      "biteForce": {
+        "min": 20,
+        "max": 20
+      },
+      "packLimit": 8,
+      "growthMinutes": {
+        "min": 95,
+        "max": 190
+      },
+      "eggsPerNest": 6,
+      "additionalStats": {
+        "headRamMaxTargetWeightKg": 3000,
+        "beggingEndsAtGrowthPercent": 18
+      },
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/herbivores/pachycephalosaurus",
+          "modifiedAt": "2025-02-09T16:18:30Z",
+          "raw": {
+            "weight": "500kg",
+            "speed": "41,8 km/h",
+            "biteForce": "20 Newton",
+            "packLimit": "8",
+            "growthTime": "1 h 35 min - 3 h 10 min",
+            "eggsPerNest": "6"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/Pachycephalosaurus.jpg",
+            "background": "https://www.theisle-game.com/images/update4-release.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/pflanzenfresser/pachycephalosaurus",
+          "modifiedAt": "2025-02-12T08:26:20Z",
+          "raw": {
+            "weight": "500kg",
+            "speed": "41,8 km/h",
+            "biteForce": "20 Newton",
+            "packLimit": "8",
+            "growthTime": "1 Std. 35 min. - 3 Std. 10 min.",
+            "eggsPerNest": "6"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/Pachycephalosaurus.jpg",
+            "background": "https://www.theisle-game.com/images/update4-release.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/pachycephalosaurus.jpg",
+        "background": "images/dinosaurs/pachycephalosaurus-background.jpg"
+      }
+    },
+    {
+      "id": "dryosaurus",
+      "name": "Dryosaurus",
+      "diet": "herbivore",
+      "weightKg": 130,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 45,
+        "max": 45
+      },
+      "biteForce": {
+        "min": 20,
+        "max": 20
+      },
+      "packLimit": 10,
+      "growthMinutes": {
+        "min": 65,
+        "max": 130
+      },
+      "eggsPerNest": 8,
+      "additionalStats": {
+        "beggingEndsAtGrowthPercent": 30
+      },
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/herbivores/dryosaurus",
+          "modifiedAt": "2025-02-09T16:21:15Z",
+          "raw": {
+            "weight": "130kg",
+            "speed": "45 km/h",
+            "biteForce": "20",
+            "packLimit": "10",
+            "growthTime": "1 h 5 min. - 2 h 10 min.",
+            "eggsPerNest": "8"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Dryosausurs.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/Dryosaurus_World_Light.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/pflanzenfresser/dryosaurus",
+          "modifiedAt": "2025-02-12T08:26:40Z",
+          "raw": {
+            "weight": "130kg",
+            "speed": "45 km/h",
+            "biteForce": "20",
+            "packLimit": "10",
+            "growthTime": "1 Std. 5 min. - 2 Std. 10 min.",
+            "eggsPerNest": "8"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Dryosausurs.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/Dryosaurus_World_Light.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/dryosaurus.jpg",
+        "background": "images/dinosaurs/dryosaurus-background.jpg"
+      }
+    },
+    {
+      "id": "tenontosaurus",
+      "name": "Tenontosaurus",
+      "diet": "herbivore",
+      "weightKg": 1600,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 40.5,
+        "max": 40.5
+      },
+      "biteForce": {
+        "min": 25,
+        "max": 25
+      },
+      "packLimit": 8,
+      "growthMinutes": {
+        "min": 145,
+        "max": 280
+      },
+      "eggsPerNest": 6,
+      "additionalStats": {
+        "health": 1600,
+        "trotSpeedKmh": 21.6,
+        "beggingEndsAtGrowthPercent": 14,
+        "tailSwipe": {
+          "damage": 150,
+          "headDamage": 225,
+          "stunSeconds": {
+            "min": 2,
+            "max": 3
+          }
+        },
+        "hindLegKick": {
+          "damage": 275,
+          "headDamage": 412.5,
+          "approxBleedInOmniraptorPounces": {
+            "body": 2.7,
+            "head": 4
+          }
+        },
+        "directionalClaw": {
+          "damage": 125,
+          "headDamage": 187,
+          "approxBleedInOmniraptorPounces": {
+            "body": {
+              "min": 1.3,
+              "max": 1.4
+            },
+            "head": 2
+          }
+        },
+        "bleedMultipliers": {
+          "zWalk": 1.4,
+          "trot": 1.8,
+          "sprint": 2.2,
+          "altBite": 0.9
+        }
+      },
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/herbivores/tenontosaurus",
+          "modifiedAt": "2025-02-09T16:19:31Z",
+          "raw": {
+            "weight": "1600kg",
+            "speed": "40,5 km/h",
+            "biteForce": "25",
+            "packLimit": "8",
+            "growthTime": "2 h 25 min - 4 h 40 min",
+            "eggsPerNest": "6"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Tenontosaurus.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/Tenontosaurus_World_Light.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/pflanzenfresser/tenontosaurus",
+          "modifiedAt": "2025-02-12T08:27:08Z",
+          "raw": {
+            "weight": "1600kg",
+            "speed": "40,5 km/h",
+            "biteForce": "25",
+            "packLimit": "8",
+            "growthTime": "2 Std. 25 min. bis 4 Std. 40 min.",
+            "eggsPerNest": "6"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Tenontosaurus.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/Tenontosaurus_World_Light.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/tenontosaurus.jpg",
+        "background": "images/dinosaurs/tenontosaurus-background.jpg"
+      }
+    },
+    {
+      "id": "hypsilophodon",
+      "name": "Hypsilophodon",
+      "diet": "herbivore",
+      "weightKg": 20,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 39.6,
+        "max": 39.6
+      },
+      "biteForce": {
+        "min": 2,
+        "max": 2
+      },
+      "packLimit": 10,
+      "growthMinutes": {
+        "min": 30,
+        "max": null
+      },
+      "eggsPerNest": 6,
+      "additionalStats": {
+        "beggingEndsAtGrowthPercent": 44
+      },
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/herbivores/hypsilophodon",
+          "modifiedAt": "2025-02-09T16:21:02Z",
+          "raw": {
+            "weight": "20 kg",
+            "speed": "39,6 Km/h",
+            "biteForce": "2 Newton",
+            "packLimit": "10",
+            "growthTime": "30 min and more",
+            "eggsPerNest": "6"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Hypsilophodon.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/Hypsilophodon_World_Light.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/pflanzenfresser/hypsilophodon",
+          "modifiedAt": "2025-02-12T08:27:35Z",
+          "raw": {
+            "weight": "20 kg",
+            "speed": "39,6 Km/h",
+            "biteForce": "2 Newton",
+            "packLimit": "10",
+            "growthTime": "30 Minuten und mehr",
+            "eggsPerNest": "6"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Hypsilophodon.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/Hypsilophodon_World_Light.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/hypsilophodon.jpg",
+        "background": "images/dinosaurs/hypsilophodon-background.jpg"
+      }
+    },
+    {
+      "id": "stegosaurus",
+      "name": "Stegosaurus",
+      "diet": "herbivore",
+      "weightKg": 6000,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 26.2,
+        "max": 26.2
+      },
+      "biteForce": {
+        "min": 50,
+        "max": 50
+      },
+      "packLimit": 5,
+      "growthMinutes": {
+        "min": 300,
+        "max": 600
+      },
+      "eggsPerNest": 5,
+      "additionalStats": {
+        "beggingEndsAtGrowthPercent": 10,
+        "tailStrike": {
+          "damage": 1200,
+          "headMultiplier": 1.52,
+          "headDamage": 1824,
+          "vsStegosaurus": {
+            "headMultiplier": 2.08375,
+            "headDamage": 2500.5
+          },
+          "fastAnglesDegreesFromHead": [
+            {
+              "min": 40,
+              "max": 60
+            },
+            {
+              "min": 90,
+              "max": 90
+            },
+            {
+              "min": 270,
+              "max": 270
+            },
+            {
+              "min": 300,
+              "max": 320
+            }
+          ]
+        },
+        "chargedAttackCooldownSeconds": 0,
+        "approxBiteForceAt50PercentGrowth": 23,
+        "bleedMultipliers": {
+          "zWalk": 1.1,
+          "trot": 1.7,
+          "sprint": 2.4
+        }
+      },
+      "notes": [
+        "English profile and German attack text give bite force 50; German stat panel gives 55. Pack limit, growth, eggs and additional stats come from the German profile."
+      ],
+      "alternateBiteForce": {
+        "dePanel": 55
+      },
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/herbivores/stegosaurus",
+          "modifiedAt": "2025-01-27T08:57:02Z",
+          "raw": {
+            "weight": "6 Tonnen",
+            "speed": "26,2 km/h",
+            "biteForce": "50 Newton",
+            "packLimit": null,
+            "growthTime": null,
+            "eggsPerNest": null
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/stegosaurier.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/stegosaurier.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/pflanzenfresser/stegosaurus",
+          "modifiedAt": "2025-02-12T08:28:16Z",
+          "raw": {
+            "weight": "6000 kg",
+            "speed": "26,2 km/h",
+            "biteForce": "55 Newton",
+            "packLimit": "5",
+            "growthTime": "5 Std. - 10 Std.",
+            "eggsPerNest": "5"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Stegosaurus.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/Stegosaurus_World_Light.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/stegosaurus.jpg",
+        "background": "images/dinosaurs/stegosaurus.jpg",
+        "portraitDe": "images/dinosaurs/stegosaurus-de.jpg",
+        "backgroundDe": "images/dinosaurs/stegosaurus-background-de.jpg"
+      }
+    },
+    {
+      "id": "allosaurus",
+      "name": "Allosaurus",
+      "diet": "carnivore",
+      "weightKg": 2600,
+      "primeElderWeightKg": 3700,
+      "speedKmh": {
+        "min": 39.8,
+        "max": 39.8
+      },
+      "biteForce": {
+        "min": 175,
+        "max": 201
+      },
+      "packLimit": 3,
+      "growthMinutes": {
+        "min": 600,
+        "max": 600
+      },
+      "eggsPerNest": 4,
+      "additionalStats": {},
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/carnivores/allosaurus",
+          "modifiedAt": "2026-09-27T19:45:02Z",
+          "raw": {
+            "weight": "2600 kg / 3700 kg (Prime Elder)",
+            "speed": "39,8 km/h",
+            "biteForce": "175 - 201",
+            "packLimit": "3",
+            "growthTime": "10 Std.",
+            "eggsPerNest": "4"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/allosaurus.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/allosaurus.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/fleischfresser/allosaurus",
+          "modifiedAt": "2026-09-27T19:44:46Z",
+          "raw": {
+            "weight": "2600 kg / 3700 kg (Prime Elder)",
+            "speed": "39,8 km/h",
+            "biteForce": "175 - 201",
+            "packLimit": "3",
+            "growthTime": "10 Std.",
+            "eggsPerNest": "4"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/allosaurus.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/allosaurus.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/allosaurus.jpg",
+        "background": "images/dinosaurs/allosaurus.jpg"
+      }
+    },
+    {
+      "id": "deinosuchus",
+      "name": "Deinosuchus",
+      "diet": "carnivore",
+      "weightKg": 8000,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 18,
+        "max": 18
+      },
+      "biteForce": {
+        "min": 500,
+        "max": 500
+      },
+      "packLimit": 2,
+      "growthMinutes": {
+        "min": 360,
+        "max": 720,
+        "minCondition": "perfect diet"
+      },
+      "eggsPerNest": 4,
+      "additionalStats": {
+        "grabMinAttackerToTargetWeightRatioOnLand": 2,
+        "underwater": {
+          "speedKmh": 30,
+          "distanceMeters": 500,
+          "swimSeconds": 60,
+          "recoverySeconds": 300
+        },
+        "surface": {
+          "speedKmh": 27,
+          "distanceMeters": 450
+        },
+        "directionalBiteArcDegrees": 360
+      },
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/carnivores/deinosuchus",
+          "modifiedAt": "2025-04-22T18:23:31Z",
+          "raw": {
+            "weight": "8000 kg",
+            "speed": "18 km/h",
+            "biteForce": "500 Newton",
+            "packLimit": "2",
+            "growthTime": "6 Std. (perfekte Diät) bis 12 Std.",
+            "eggsPerNest": "4"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/deinosuchus.jpg",
+            "background": "https://www.theisle-game.com/images/screenshots/20210501104514_1.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/fleischfresser/deinosuchus",
+          "modifiedAt": "2025-03-17T10:10:05Z",
+          "raw": {
+            "weight": "8000 kg",
+            "speed": "18 km/h",
+            "biteForce": "500 Newton",
+            "packLimit": "2",
+            "growthTime": "6 Std. (perfekte Diät) bis 12 Std.",
+            "eggsPerNest": "4"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/deinosuchus.jpg",
+            "background": "https://www.theisle-game.com/images/screenshots/20210501104514_1.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/deinosuchus.jpg",
+        "background": "images/dinosaurs/deinosuchus-background.jpg"
+      }
+    },
+    {
+      "id": "t-rex",
+      "name": "T-Rex",
+      "diet": "carnivore",
+      "weightKg": 9300,
+      "primeElderWeightKg": 12300,
+      "speedKmh": {
+        "min": 29,
+        "max": 29
+      },
+      "biteForce": {
+        "min": 700,
+        "max": 700
+      },
+      "packLimit": 2,
+      "growthMinutes": {
+        "min": 2130,
+        "max": 2130,
+        "approximate": true
+      },
+      "eggsPerNest": 5,
+      "additionalStats": {},
+      "notes": [
+        "The English weight is a lower bound (> 9000 kg). Both precise weights come from the German profile."
+      ],
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/carnivores/t-rex",
+          "modifiedAt": "2026-09-27T19:10:04Z",
+          "raw": {
+            "weight": "> 9000 kg",
+            "speed": "29 km/h",
+            "biteForce": "700",
+            "packLimit": "2",
+            "growthTime": "ca. 35h 30 min",
+            "eggsPerNest": "5"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/trex-the-isle.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/Pteranodon_World_Light.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/fleischfresser/t-rex",
+          "modifiedAt": "2026-09-27T19:11:12Z",
+          "raw": {
+            "weight": "9300 kg / 12300 kg (Prime Elder)",
+            "speed": "29 km/h",
+            "biteForce": "700 Newton",
+            "packLimit": "2",
+            "growthTime": "ca. 35h 30 min",
+            "eggsPerNest": "5"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/trex-the-isle.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/Pteranodon_World_Light.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/t-rex.jpg",
+        "background": "images/dinosaurs/pteranodon-background-de.jpg"
+      }
+    },
+    {
+      "id": "herrerasaurus",
+      "name": "Herrerasaurus",
+      "diet": "carnivore",
+      "weightKg": 175,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 45,
+        "max": 45
+      },
+      "biteForce": {
+        "min": 30,
+        "max": 30
+      },
+      "packLimit": 8,
+      "growthMinutes": {
+        "min": 80,
+        "max": null
+      },
+      "eggsPerNest": 6,
+      "additionalStats": {
+        "underwaterBreathSeconds": 25
+      },
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/carnivores/herrerasaurus",
+          "modifiedAt": "2025-02-15T09:17:43Z",
+          "raw": {
+            "weight": "175 kg",
+            "speed": "45 km/h",
+            "biteForce": "30 Newton",
+            "packLimit": "8",
+            "growthTime": "min. 1 hour 20 min.",
+            "eggsPerNest": "6"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/herrerrasaurus-the-isle.jpg",
+            "background": "https://www.theisle-game.com/images/Herrera.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/fleischfresser/herrerasaurus",
+          "modifiedAt": "2025-02-12T08:23:55Z",
+          "raw": {
+            "weight": "175 kg",
+            "speed": "45 km/h",
+            "biteForce": "30 Newton",
+            "packLimit": "8",
+            "growthTime": "min. 1 Std. 20 min.",
+            "eggsPerNest": "6"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/herrerrasaurus-the-isle.jpg",
+            "background": "https://www.theisle-game.com/images/Herrera.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/herrerasaurus.jpg",
+        "background": "images/dinosaurs/herrerasaurus-background.jpg"
+      }
+    },
+    {
+      "id": "dilophosaurus",
+      "name": "Dilophosaurus",
+      "diet": "carnivore",
+      "weightKg": 700,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 47.5,
+        "max": 47.5
+      },
+      "biteForce": {
+        "min": 75,
+        "max": 75
+      },
+      "packLimit": 4,
+      "growthMinutes": {
+        "min": 105,
+        "max": null
+      },
+      "eggsPerNest": 6,
+      "additionalStats": {
+        "approxCloneCooldownSeconds": 10
+      },
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/carnivores/dilophosaurus",
+          "modifiedAt": "2025-02-15T09:20:08Z",
+          "raw": {
+            "weight": "700 kg",
+            "speed": "47,5 km/h",
+            "biteForce": "75 Newton",
+            "packLimit": "4",
+            "growthTime": "Minimum 1 hour 45 min.",
+            "eggsPerNest": "6"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/dilophosaurus-the-isle-final.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/dilo-bg-final.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/fleischfresser/dilophosaurus",
+          "modifiedAt": "2025-02-12T08:23:01Z",
+          "raw": {
+            "weight": "700 kg",
+            "speed": "47,5 km/h",
+            "biteForce": "75 Newton",
+            "packLimit": "4",
+            "growthTime": "ab 1 Std. 45 min.",
+            "eggsPerNest": "6"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/dilophosaurus-the-isle-final.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/dilo-bg-final.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/dilophosaurus.jpg",
+        "background": "images/dinosaurs/dilophosaurus-background.jpg"
+      }
+    },
+    {
+      "id": "ceratosaurus",
+      "name": "Ceratosaurus",
+      "diet": "carnivore",
+      "weightKg": 1300,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 40.2,
+        "max": 40.2
+      },
+      "biteForce": {
+        "min": 150,
+        "max": 150
+      },
+      "packLimit": 4,
+      "growthMinutes": {
+        "min": 125,
+        "max": null
+      },
+      "eggsPerNest": 4,
+      "additionalStats": {
+        "nutrientsFromBones": 3,
+        "vomit": {
+          "rightClicks": 3,
+          "carcassRadiusMeters": 15,
+          "decayRateMultiplier": 5
+        },
+        "fullyChargedBiteHeadDamage": 517.5,
+        "directionalBite": {
+          "arcDegrees": 360,
+          "damage": 150,
+          "headDamage": 300,
+          "extraBleedPercent": 1
+        },
+        "bite": {
+          "damage": 150,
+          "headDamage": 225
+        },
+        "carcassBuff": {
+          "radiusMeters": 30,
+          "minWeightKg": 130,
+          "damageReductionPercent": {
+            "ineligible": 0,
+            "immature": 25,
+            "adult": 50
+          },
+          "chuffTriggerDistanceMeters": 5
+        }
+      },
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/carnivores/ceratosaurus",
+          "modifiedAt": "2025-02-15T09:22:41Z",
+          "raw": {
+            "weight": "1300 kg",
+            "speed": "40,2 km/h",
+            "biteForce": "150 Newton",
+            "packLimit": "4",
+            "growthTime": "2 h 5 min and more",
+            "eggsPerNest": "4"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Ceratosaurus.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/ceratosaurus-the-isle.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/fleischfresser/ceratosaurus",
+          "modifiedAt": "2025-02-12T08:24:19Z",
+          "raw": {
+            "weight": "1300 kg",
+            "speed": "40,2 km/h",
+            "biteForce": "150 Newton",
+            "packLimit": "4",
+            "growthTime": "ab 2 Std. 5 min.",
+            "eggsPerNest": "4"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Ceratosaurus.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/ceratosaurus-the-isle.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/ceratosaurus.jpg",
+        "background": "images/dinosaurs/ceratosaurus-background.jpg"
+      }
+    },
+    {
+      "id": "troodon",
+      "name": "Troodon",
+      "diet": "carnivore",
+      "weightKg": 45,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 28.5,
+        "max": 28.5
+      },
+      "biteForce": {
+        "min": 15,
+        "max": 15
+      },
+      "packLimit": 10,
+      "growthMinutes": {
+        "min": 70,
+        "max": null
+      },
+      "eggsPerNest": 5,
+      "additionalStats": {
+        "approxJumpStaminaCostPercent": 5,
+        "poisonLevelsPerPounce": 1,
+        "envenomedAtLevel": 3,
+        "pounceArcDegrees": 360,
+        "directionalBiteArcDegrees": 360
+      },
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/carnivores/troodon",
+          "modifiedAt": "2025-02-15T09:25:33Z",
+          "raw": {
+            "weight": "45 kg",
+            "speed": "28,5 km/h",
+            "biteForce": "15 Newton",
+            "packLimit": "10",
+            "growthTime": "1 h 10 min and more",
+            "eggsPerNest": "5"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Troodon.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/troodon-the-isle.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/fleischfresser/troodon",
+          "modifiedAt": "2025-02-15T09:25:44Z",
+          "raw": {
+            "weight": "45 kg",
+            "speed": "28,5 km/h",
+            "biteForce": "15 Newton",
+            "packLimit": "10",
+            "growthTime": "1 Std. 10 min. und mehr",
+            "eggsPerNest": "5"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Troodon.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/troodon-the-isle.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/troodon.jpg",
+        "background": "images/dinosaurs/troodon-background.jpg"
+      }
+    },
+    {
+      "id": "omniraptor",
+      "name": "Omniraptor",
+      "diet": "carnivore",
+      "weightKg": 450,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 46.8,
+        "max": 46.8
+      },
+      "biteForce": {
+        "min": 65,
+        "max": 65
+      },
+      "packLimit": 8,
+      "growthMinutes": {
+        "min": 103,
+        "max": 144
+      },
+      "eggsPerNest": 4,
+      "additionalStats": {},
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/carnivores/omniraptor",
+          "modifiedAt": "2025-02-15T09:28:11Z",
+          "raw": {
+            "weight": "450kg",
+            "speed": "46,8km/h",
+            "biteForce": "65 Newton",
+            "packLimit": "8",
+            "growthTime": "1 h 43 min - 2 h 24 min",
+            "eggsPerNest": "4"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Utahraptor.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/Omniraptor_World_Light.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/fleischfresser/omniraptor",
+          "modifiedAt": "2025-02-12T08:23:36Z",
+          "raw": {
+            "weight": "450kg",
+            "speed": "46,8km/h",
+            "biteForce": "65 Newton",
+            "packLimit": "8",
+            "growthTime": "1 Std. 43 min. bis 2 Std. 24 min.",
+            "eggsPerNest": "4"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Utahraptor.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/Omniraptor_World_Light.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/omniraptor.jpg",
+        "background": "images/dinosaurs/omniraptor-background.jpg"
+      }
+    },
+    {
+      "id": "pteranodon",
+      "name": "Pteranodon",
+      "diet": "carnivore",
+      "weightKg": 45,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 28.5,
+        "max": 28.5
+      },
+      "biteForce": {
+        "min": 20,
+        "max": 20
+      },
+      "packLimit": 6,
+      "growthMinutes": {
+        "min": 85,
+        "max": null
+      },
+      "eggsPerNest": 4,
+      "additionalStats": {
+        "clingingStaminaRegenThresholdPercent": 20,
+        "beggingEndsAtGrowthPercent": 18
+      },
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/carnivores/pteranodon",
+          "modifiedAt": "2025-02-15T09:30:28Z",
+          "raw": {
+            "weight": "45 kg",
+            "speed": "28,5 km/h",
+            "biteForce": "20 Newton",
+            "packLimit": "6",
+            "growthTime": "1h 25 min and more",
+            "eggsPerNest": "4"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Pteranodon.jpeg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/Pteranodon_World_Light.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/fleischfresser/pteranodon",
+          "modifiedAt": "2025-02-12T08:25:14Z",
+          "raw": {
+            "weight": "45 kg",
+            "speed": "28,5 km/h",
+            "biteForce": "20 Newton",
+            "packLimit": "6",
+            "growthTime": "ab 1Std. 25 min. und mehr",
+            "eggsPerNest": "4"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Pteranodon.jpeg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/Pteranodon_World_Light.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/pteranodon-de.jpg",
+        "background": "images/dinosaurs/pteranodon-background-de.jpg"
+      }
+    },
+    {
+      "id": "carnotaurus",
+      "name": "Carnotaurus",
+      "diet": "carnivore",
+      "weightKg": 1300,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 49.5,
+        "max": 55.5
+      },
+      "biteForce": {
+        "min": 150,
+        "max": 150
+      },
+      "packLimit": 3,
+      "growthMinutes": {
+        "min": 170,
+        "max": 340
+      },
+      "eggsPerNest": 3,
+      "additionalStats": {},
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/carnivores/carnotaurus",
+          "modifiedAt": "2025-02-15T09:34:30Z",
+          "raw": {
+            "weight": "1300 kg",
+            "speed": "49,5 bis 55,5 km/h",
+            "biteForce": "150 Newton",
+            "packLimit": "3",
+            "growthTime": "2 h 50 min - 5 h 40 min",
+            "eggsPerNest": "3"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Carnotaurus.jpeg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/Carnotaurus_World_Light.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/fleischfresser/carnotaurus",
+          "modifiedAt": "2025-02-12T08:23:17Z",
+          "raw": {
+            "weight": "1300 kg",
+            "speed": "49,5 bis 55,5 km/h",
+            "biteForce": "150 Newton",
+            "packLimit": "3",
+            "growthTime": "2 Std. 50 min. - 5 Std. 40 min.",
+            "eggsPerNest": "3"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Carnotaurus.jpeg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/Carnotaurus_World_Light.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/carnotaurus.jpg",
+        "background": "images/dinosaurs/carnotaurus-background.jpg"
+      }
+    },
+    {
+      "id": "beipiaosaurus",
+      "name": "Beipiaosaurus",
+      "diet": "omnivore",
+      "weightKg": 90,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 32,
+        "max": 32
+      },
+      "biteForce": {
+        "min": 20,
+        "max": 20
+      },
+      "packLimit": 12,
+      "packLimitIsLowerBound": true,
+      "growthMinutes": {
+        "min": 55,
+        "max": 115
+      },
+      "eggsPerNest": 8,
+      "additionalStats": {
+        "underwaterBreathSeconds": 105,
+        "surfaceSwimDistanceMeters": 750,
+        "underwaterSwimDistanceMeters": 600,
+        "bullfrogMinGrowthPercent": 38
+      },
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/omnivores/beipiaosaurus",
+          "modifiedAt": "2025-02-15T09:36:45Z",
+          "raw": {
+            "weight": "90 Kg",
+            "speed": "32 Km/h",
+            "biteForce": "20 Newton",
+            "packLimit": "12+",
+            "growthTime": "55 min - 1 h 55 min",
+            "eggsPerNest": "8"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Beipiaosaurus.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/Beipiosaurus_World_Light.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/allesfresser/beipiaosaurus",
+          "modifiedAt": "2025-01-27T09:22:14Z",
+          "raw": {
+            "weight": "90 Kg",
+            "speed": "32 Km/h",
+            "biteForce": "20 Newton",
+            "packLimit": "12+",
+            "growthTime": "55 min. - 1 Std. 55 min",
+            "eggsPerNest": "8"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/Beipiaosaurus.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/Beipiosaurus_World_Light.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/beipiaosaurus.jpg",
+        "background": "images/dinosaurs/beipiaosaurus-background.jpg"
+      }
+    },
+    {
+      "id": "gallimimus",
+      "name": "Gallimimus",
+      "diet": "omnivore",
+      "weightKg": 425,
+      "primeElderWeightKg": null,
+      "speedKmh": {
+        "min": 46.8,
+        "max": 55.4
+      },
+      "biteForce": {
+        "min": 25,
+        "max": 25
+      },
+      "packLimit": 8,
+      "growthMinutes": {
+        "min": 100,
+        "max": 220
+      },
+      "eggsPerNest": 6,
+      "additionalStats": {
+        "approxSecondsToMaxSpeed": 3,
+        "approxNutritionSpeedMinGrowthPercent": 15,
+        "speedKmhByFilledNutrientSlots": {
+          "0": 46.8,
+          "1": 49.7,
+          "2": 52.6,
+          "3": 55.4
+        }
+      },
+      "sources": {
+        "en": {
+          "url": "https://www.theisle-game.com/en/dinosaurs/omnivores/gallimimus",
+          "modifiedAt": "2025-02-15T09:38:08Z",
+          "raw": {
+            "weight": "425 kg",
+            "speed": "46,8 km/h - 55,4 km/h",
+            "biteForce": "25",
+            "packLimit": "8",
+            "growthTime": "1 h 40 min - 3 h 40 min",
+            "eggsPerNest": "6"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/galli-the-isle.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/galli-the-isle.jpg"
+          }
+        },
+        "de": {
+          "url": "https://www.theisle-game.com/de/das-spiel/dinosaurier/allesfresser/gallimimus",
+          "modifiedAt": "2025-01-27T09:23:50Z",
+          "raw": {
+            "weight": "425 kg",
+            "speed": "46,8 km/h - 55,4 km/h",
+            "biteForce": "25",
+            "packLimit": "8",
+            "growthTime": "1 Std. 40 min - 3 Std. 40 min.",
+            "eggsPerNest": "6"
+          },
+          "imageUrls": {
+            "portrait": "https://www.theisle-game.com/images/dinosaurier/neu/galli-the-isle.jpg",
+            "background": "https://www.theisle-game.com/images/dinosaurier/neu/galli-the-isle.jpg"
+          }
+        }
+      },
+      "images": {
+        "portrait": "images/dinosaurs/gallimimus.jpg",
+        "background": "images/dinosaurs/gallimimus.jpg"
+      }
+    }
+  ]
+}

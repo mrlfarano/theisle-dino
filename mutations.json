@@ -1,0 +1,767 @@
+{
+  "extractedOn": "2026-12-24",
+  "source": {
+    "url": "https://www.theisle-game.com/de/das-spiel/mutationen",
+    "modifiedAt": "2025-03-17T16:33:04Z"
+  },
+  "notes": [
+    "Fan guide, not official game data. English descriptions summarize the German source.",
+    "Null slots, restrictions or values mean the guide does not specify them. Percentage values are magnitudes, not signed changes."
+  ],
+  "slotGrowthPercent": {
+    "1": 0,
+    "2": 25,
+    "3": 100
+  },
+  "mutations": [
+    {
+      "id": "accelerated-prey-drive",
+      "name": "Accelerated Prey Drive",
+      "nameDe": "Beschleunigter Jagdtrieb",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": "Carnivore",
+      "effect": "Deal more damage to low-health animals.",
+      "effectDe": "Fügt Tieren mit niedriger Gesundheit mehr Schaden zu",
+      "value": 10,
+      "unit": "percent",
+      "rawValue": "10 %",
+      "unlock": null
+    },
+    {
+      "id": "advanced-gestation",
+      "name": "Advanced Gestation",
+      "nameDe": "Fortgeschrittene Trächtigkeit",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": "Female Only",
+      "effect": "Shorten egg gestation, incubation and cooldowns.",
+      "effectDe": "Schnellere Ei-Gestation, Inkubation und Abklingzeit",
+      "value": 50,
+      "unit": "percent",
+      "rawValue": "50 %",
+      "unlock": null
+    },
+    {
+      "id": "barometric-sensitivity",
+      "name": "Barometric Sensitivity",
+      "nameDe": "Barometrische Sensibilität",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": "Herbivore",
+      "effect": "Get advance warning of storms or droughts.",
+      "effectDe": "Erhält eine Vorwarnung vor Stürmen oder Dürren",
+      "value": null,
+      "unit": null,
+      "rawValue": null,
+      "unlock": null
+    },
+    {
+      "id": "cellular-regeneration",
+      "name": "Cellular Regeneration",
+      "nameDe": "Zelluläre Regeneration",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Recover health faster.",
+      "effectDe": "Regeneriert Gesundheit leicht schneller",
+      "value": 15,
+      "unit": "percent",
+      "rawValue": "15 %",
+      "unlock": null
+    },
+    {
+      "id": "congenital-hypoalgesia",
+      "name": "Congenital Hypoalgesia",
+      "nameDe": "Angeborene Hypoalgesie",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Take less damage when fighting larger species.",
+      "effectDe": "Reduziert erlittenen Schaden im Kampf gegen größere Spezies",
+      "value": 15,
+      "unit": "percent",
+      "rawValue": "15 %",
+      "unlock": null
+    },
+    {
+      "id": "efficient-digestion",
+      "name": "Efficient Digestion",
+      "nameDe": "Effiziente Verdauung",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Consume food more slowly.",
+      "effectDe": "Der Nahrungsverbrauch verlangsamt sich",
+      "value": 20,
+      "unit": "percent",
+      "rawValue": "20 %",
+      "unlock": null
+    },
+    {
+      "id": "enlarged-meniscus",
+      "name": "Enlarged Meniscus",
+      "nameDe": "Vergrößerter Meniskus",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Spend stamina before losing health to fall damage.",
+      "effectDe": "Fallschaden wirkt sich zuerst auf die Ausdauer aus, bevor Gesundheit verloren geht",
+      "value": null,
+      "unit": null,
+      "rawValue": "Kein",
+      "unlock": null
+    },
+    {
+      "id": "epidermal-fibrosis",
+      "name": "Epidermal Fibrosis",
+      "nameDe": "Epidermale Fibrose",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Increase resistance to bleeding.",
+      "effectDe": "Erhöht Blutungsresistenz",
+      "value": 15,
+      "unit": "percent",
+      "rawValue": "15 %",
+      "unlock": null
+    },
+    {
+      "id": "featherweight",
+      "name": "Featherweight",
+      "nameDe": "Federgewicht",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Leave footprints that fade faster.",
+      "effectDe": "Deine Fußabdrücke verblassen viel schneller",
+      "value": 50,
+      "unit": "percent",
+      "rawValue": "50 %",
+      "unlock": null
+    },
+    {
+      "id": "hematophagy",
+      "name": "Hematophagy",
+      "nameDe": "Hämatophagie",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Recover some hydration while eating.",
+      "effectDe": "Stellt beim Fressen einen Teil des Durstes wieder her (genervt in 0.17.54)",
+      "value": 15,
+      "unit": "percent",
+      "rawValue": "15 %",
+      "balanceChange": {
+        "version": "0.17.54",
+        "change": "nerf"
+      },
+      "unlock": null
+    },
+    {
+      "id": "hemomania",
+      "name": "Hemomania",
+      "nameDe": "Hemomanie",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": "Carnivore",
+      "effect": "Deal extra damage to bleeding targets.",
+      "effectDe": "Fügt blutenden Zielen zusätzlichen Schaden zu",
+      "value": 5,
+      "unit": "percent",
+      "rawValue": "5 %",
+      "unlock": null
+    },
+    {
+      "id": "hydrodynamic",
+      "name": "Hydrodynamic",
+      "nameDe": "Hydrodynamik",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Swim faster.",
+      "effectDe": "Erhöhte Schwimmgeschwindigkeit",
+      "value": 15,
+      "unit": "percent",
+      "rawValue": "15 %",
+      "unlock": null
+    },
+    {
+      "id": "hydro-regenerative",
+      "name": "Hydro-regenerative",
+      "nameDe": "Hydro-Regeneration",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Recover health faster in rain.",
+      "effectDe": "Schnellere Gesundheitsregeneration bei Regenwetter",
+      "value": 25,
+      "unit": "percent",
+      "rawValue": "25 %",
+      "unlock": null
+    },
+    {
+      "id": "hypervigilance",
+      "name": "Hypervigilance",
+      "nameDe": "Hypervigilanz",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": "Herbivore",
+      "effect": "Widen the camera angle while eating or drinking and hear other players’ footsteps better.",
+      "effectDe": "Erhöht den Kamerawinkel beim Essen und Trinken, verbessert das Hören von Schritten anderer Spieler",
+      "value": 50,
+      "unit": "percent",
+      "rawValue": "50 %",
+      "unlock": null
+    },
+    {
+      "id": "increased-inspiratory-capacity",
+      "name": "Increased Inspiratory Capacity",
+      "nameDe": "Erhöhte Inspirationskapazität",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Increase oxygen capacity.",
+      "effectDe": "Erhöhte Sauerstoffkapazität",
+      "value": 15,
+      "unit": "percent",
+      "rawValue": "15 %",
+      "unlock": null
+    },
+    {
+      "id": "infrasound-communication",
+      "name": "Infrasound Communication",
+      "nameDe": "Infraschall-Kommunikation",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Make less noise when using chat.",
+      "effectDe": "Verursacht beim Sprechen im Chat deutlich weniger Lärm",
+      "value": 50,
+      "unit": "percent",
+      "rawValue": "50 %",
+      "unlock": null
+    },
+    {
+      "id": "nocturnal",
+      "name": "Nocturnal",
+      "nameDe": "Nachtaktivität",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Move faster and regenerate health and locked health faster at night.",
+      "effectDe": "Schnellere Gesundheits- und gesperrte Gesundheitsregeneration sowie höhere Bewegungsgeschwindigkeit in der Nacht",
+      "value": 5,
+      "unit": "percent",
+      "rawValue": "5 %",
+      "unlock": null
+    },
+    {
+      "id": "osteosclerosis",
+      "name": "Osteosclerosis",
+      "nameDe": "Osteosklerose",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Increase resistance to fractures or reduce their severity.",
+      "effectDe": "Resistenz gegen oder Reduzierung von Knochenbrüchen",
+      "value": 20,
+      "unit": "percent",
+      "rawValue": "20 %",
+      "unlock": null
+    },
+    {
+      "id": "photosynthetic-regeneration",
+      "name": "Photosynthetic Regeneration",
+      "nameDe": "Photosynthetische Regeneration",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": "Herbivore",
+      "effect": "Regenerate stamina faster during the day.",
+      "effectDe": "Erhöhte Ausdauerregeneration am Tag",
+      "value": 10,
+      "unit": "percent",
+      "rawValue": "10 %",
+      "unlock": null
+    },
+    {
+      "id": "photosynthetic-tissue",
+      "name": "Photosynthetic Tissue",
+      "nameDe": "Photosynthetisches Gewebe",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Move faster and regenerate health and locked health faster during the day.",
+      "effectDe": "Schnellere Gesundheits- und gesperrte Gesundheitsregeneration sowie höhere Bewegungsgeschwindigkeit am Tag",
+      "value": 5,
+      "unit": "percent",
+      "rawValue": "5 %",
+      "unlock": null
+    },
+    {
+      "id": "reabsorption",
+      "name": "Reabsorption",
+      "nameDe": "Reabsorption",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Regain a little water in rain or while swimming in drinkable water.",
+      "effectDe": "Stellt eine kleine Menge Wasser während Regen oder beim Schwimmen in trinkbarem Wasser wieder her",
+      "value": 1,
+      "unit": null,
+      "rawValue": "1",
+      "unlock": null
+    },
+    {
+      "id": "social-behavior",
+      "name": "Social Behavior",
+      "nameDe": "Soziales Verhalten",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": "Group Leader Only",
+      "effect": "Increase group size.",
+      "effectDe": "Erhöhte Gruppengröße (gebufft in 0.17.54)",
+      "value": null,
+      "unit": null,
+      "rawValue": null,
+      "balanceChange": {
+        "version": "0.17.54",
+        "change": "buff"
+      },
+      "unlock": null
+    },
+    {
+      "id": "submerged-optical-retention",
+      "name": "Submerged Optical Retention",
+      "nameDe": "Unterwasser-Optik",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "See farther underwater.",
+      "effectDe": "Erhöhte Sichtweite unter Wasser",
+      "value": 5,
+      "unit": "percent",
+      "rawValue": "5 %",
+      "unlock": null
+    },
+    {
+      "id": "sustained-hydration",
+      "name": "Sustained Hydration",
+      "nameDe": "Dauerhafte Hydration",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Consume water more slowly.",
+      "effectDe": "Wasserverbrauch verlangsamt sich",
+      "value": 20,
+      "unit": "percent",
+      "rawValue": "20 %",
+      "unlock": null
+    },
+    {
+      "id": "truculency",
+      "name": "Truculency",
+      "nameDe": "Kampfeslust",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": "Herbivore",
+      "effect": "Increase the chance that kicks dislodge latched animals.",
+      "effectDe": "Tritte haben eine höhere Chance, festgeklammerte Tiere abzuschütteln",
+      "value": 5,
+      "unit": "percent",
+      "rawValue": "5 %",
+      "unlock": null
+    },
+    {
+      "id": "wader",
+      "name": "Wader",
+      "nameDe": "Wattgänger",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Reduce the movement penalty when wading in shallow water.",
+      "effectDe": "Wird beim Waten durch flaches Wasser weniger behindert",
+      "value": 25,
+      "unit": "percent",
+      "rawValue": "25 %",
+      "unlock": null
+    },
+    {
+      "id": "xerocole-adaptation",
+      "name": "Xerocole Adaptation",
+      "nameDe": "Xerocoles Anpassung",
+      "hidden": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "restriction": "Herbivore",
+      "effect": "Gain water from eating plants.",
+      "effectDe": "Erhält Wasser beim Verzehr von Pflanzen (genervt in 0.17.54)",
+      "value": 15,
+      "unit": "percent",
+      "rawValue": "15 %",
+      "balanceChange": {
+        "version": "0.17.54",
+        "change": "nerf"
+      },
+      "unlock": null
+    },
+    {
+      "id": "tactile-endurance",
+      "name": "Tactile Endurance",
+      "nameDe": "Taktiler Ausdauer",
+      "hidden": false,
+      "slots": [
+        2
+      ],
+      "restriction": "Herbivore",
+      "effect": "Convert incoming damage into stamina.",
+      "effectDe": "Verwandelt eingehenden Schaden in Ausdauer (genervt in 0.17.54)",
+      "value": null,
+      "unit": null,
+      "rawValue": null,
+      "balanceChange": {
+        "version": "0.17.54",
+        "change": "nerf"
+      },
+      "unlock": null
+    },
+    {
+      "id": "traumatic-thrombosis",
+      "name": "Traumatic Thrombosis",
+      "nameDe": "Traumatische Thrombose",
+      "hidden": false,
+      "slots": [
+        2
+      ],
+      "restriction": null,
+      "effect": "Prevent death from blood loss while resting.",
+      "effectDe": "Verhindert den Tod durch Blutverlust, wenn man ruht",
+      "value": null,
+      "unit": null,
+      "rawValue": null,
+      "unlock": null
+    },
+    {
+      "id": "gastronomic-regeneration",
+      "name": "Gastronomic Regeneration",
+      "nameDe": "Gastronomische Regeneration",
+      "hidden": false,
+      "slots": [
+        2
+      ],
+      "restriction": null,
+      "effect": "Recover a little health when eating.",
+      "effectDe": "Essen stellt eine kleine Menge Gesundheit wieder her",
+      "value": null,
+      "unit": null,
+      "rawValue": null,
+      "unlock": null
+    },
+    {
+      "id": "hypermetabolic-inanition",
+      "name": "Hypermetabolic Inanition",
+      "nameDe": "Hypermetabolische Inanition",
+      "hidden": false,
+      "slots": [
+        2
+      ],
+      "restriction": "Carnivore",
+      "effect": "Deal more damage as the hunger meter drops.",
+      "effectDe": "Je weniger Hunger du hast, desto mehr Schaden fügst du zu",
+      "value": null,
+      "unit": null,
+      "rawValue": null,
+      "unlock": null
+    },
+    {
+      "id": "augmented-tapetum",
+      "name": "Augmented Tapetum",
+      "nameDe": "Verstärkte Tapetum",
+      "hidden": true,
+      "slots": [
+        2,
+        3
+      ],
+      "restriction": "Carnivore",
+      "effect": "Improve night vision.",
+      "effectDe": "Erhöhte Nachtsicht",
+      "value": null,
+      "unit": null,
+      "rawValue": null,
+      "unlock": {
+        "condition": "Kill 4–12 players at night.",
+        "conditionDe": "Töte 4-12 Spieler in der Nacht. Wird in Slot 2/3 freigeschaltet.",
+        "speculative": false
+      }
+    },
+    {
+      "id": "cannibalistic",
+      "name": "Cannibalistic",
+      "nameDe": "Kannibalismus",
+      "hidden": true,
+      "slots": [
+        2,
+        3
+      ],
+      "restriction": "Carnivore",
+      "effect": "For species that are not naturally cannibalistic, add the same species as preferred prey for nutrients.",
+      "effectDe": "Für Spezies, die nicht von Natur aus kannibalistisch sind. Fügt die eigene Spezies als bevorzugte Beute für Nährstoffe hinzu.",
+      "value": null,
+      "unit": null,
+      "rawValue": null,
+      "unlock": {
+        "condition": "Eat members of your own species. The required count was reduced in version 0.18.11.",
+        "conditionDe": "Iss Mitglieder deiner eigenen Spezies. Wird in Slot 2/3 freigeschaltet. Seit Update 0.18.11 wurde die benötigte Anzahl zum Freischalten reduziert.",
+        "speculative": false
+      }
+    },
+    {
+      "id": "enhanced-digestion",
+      "name": "Enhanced Digestion",
+      "nameDe": "Erweiterte Verdauung",
+      "hidden": true,
+      "slots": [
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Slow nutrient decay.",
+      "effectDe": "Verringert die Abbaurate von Nährstoffen",
+      "value": null,
+      "unit": null,
+      "rawValue": null,
+      "unlock": {
+        "condition": "Maintain good or better nutrition for at least 60% of growth time.",
+        "conditionDe": "Gute Ernährung oder besser für 60 %+ der Wachstumsdauer. Wird in Slot 2/3 freigeschaltet.",
+        "speculative": false
+      }
+    },
+    {
+      "id": "heightened-ghrelin",
+      "name": "Heightened Ghrelin",
+      "nameDe": "Erhöhtes Ghrelin",
+      "hidden": true,
+      "slots": [
+        2
+      ],
+      "restriction": null,
+      "effect": "Increase how much extra food can be eaten beyond fullness.",
+      "effectDe": "Erhöhte Kapazität für übermäßiges Essen",
+      "value": null,
+      "unit": null,
+      "rawValue": null,
+      "unlock": {
+        "condition": "Keep the stomach flashing full for 9 minutes.",
+        "conditionDe": "Freischaltung durch einen blinkend vollen Magen für 9 Minuten. Wird in Slot 2 freigeschaltet.",
+        "speculative": false
+      }
+    },
+    {
+      "id": "multichambered-lungs",
+      "name": "Multichambered Lungs",
+      "nameDe": "Mehrkammerige Lungen",
+      "hidden": true,
+      "slots": [
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Lower the threshold for stamina regeneration.",
+      "effectDe": "Verringert die Schwelle für Ausdauerregeneration",
+      "value": null,
+      "unit": null,
+      "rawValue": null,
+      "unlock": {
+        "condition": "Use 6–8 full stamina bars sprinting or swimming fast.",
+        "conditionDe": "Verbrauche 6-8 volle Ausdauerbalken durch Sprinten oder schnelles Schwimmen. Wird in Slot 2/3 freigeschaltet.",
+        "speculative": false
+      }
+    },
+    {
+      "id": "osteophagic",
+      "name": "Osteophagic",
+      "nameDe": "Osteophagie",
+      "hidden": true,
+      "slots": null,
+      "restriction": "Carnivore",
+      "effect": "Eat bones to heal fractures faster.",
+      "effectDe": "Kann Knochen fressen, um Knochenbrüche schneller zu heilen",
+      "value": null,
+      "unit": null,
+      "rawValue": null,
+      "unlock": {
+        "condition": "Eat bones.",
+        "conditionDe": "Freischaltung durch den Verzehr von Knochen.",
+        "speculative": false
+      }
+    },
+    {
+      "id": "prolific-reproduction",
+      "name": "Prolific Reproduction",
+      "nameDe": "Fruchtbare Reproduktion",
+      "hidden": true,
+      "slots": null,
+      "restriction": "Female Only",
+      "effect": "Offspring recover health and stamina faster, need less food and grow faster.",
+      "effectDe": "Junge haben erhöhte Gesundheit und Ausdauerregeneration. Sie benötigen weniger Nahrung und wachsen schneller.",
+      "value": null,
+      "unit": null,
+      "rawValue": null,
+      "unlock": {
+        "condition": "As a female, raise five offspring to the juvenile stage.",
+        "conditionDe": "Theorie: Als Weibchen fünf Nachkommen bis zum Jugendstadium aufziehen.",
+        "speculative": true
+      }
+    },
+    {
+      "id": "reinforced-tendons",
+      "name": "Reinforced Tendons",
+      "nameDe": "Verstärkte Sehnen",
+      "hidden": true,
+      "slots": null,
+      "restriction": null,
+      "effect": "Spend less stamina when jumping.",
+      "effectDe": "Springen kostet weniger Ausdauer (gebufft in 0.17.54)",
+      "value": null,
+      "unit": null,
+      "rawValue": null,
+      "balanceChange": {
+        "version": "0.17.54",
+        "change": "buff"
+      },
+      "unlock": {
+        "condition": "Jump 50 times.",
+        "conditionDe": "Freischaltung durch 50 Sprünge.",
+        "speculative": false
+      }
+    },
+    {
+      "id": "reniculate-kidneys",
+      "name": "Reniculate Kidneys",
+      "nameDe": "Renikuläre Nieren",
+      "hidden": true,
+      "slots": [
+        2,
+        3
+      ],
+      "restriction": null,
+      "effect": "Allow drinking salt water.",
+      "effectDe": "Kann Salzwasser trinken",
+      "value": null,
+      "unit": null,
+      "rawValue": null,
+      "unlock": {
+        "condition": "Drink salt water until the dehydration status disappears.",
+        "conditionDe": "Trinke Salzwasser, bis der Status „Flüssigkeitsmangel“ verschwindet. Wird in Slot 2/3 freigeschaltet.",
+        "speculative": false
+      }
+    }
+  ]
+}

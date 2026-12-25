@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f2e9" />
+    <title>Isle Atlas — Dinosaur Index</title>
+    <link rel="icon" href="images/skull.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces.woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap" aria-label="Main navigation">
+        <a class="brand" href="#dinosaurs"
+          ><img src="images/skull.svg" width="54" height="44" alt="" />Isle Atlas</a
+        >
+        <div class="tabs">
+          <a href="#dinosaurs"><span data-icon="track"></span>Dinosaurs</a>
+          <a href="#mutations"><span data-icon="dna"></span>Mutations</a>
+        </div>
+        <a href="#saved" class="saved"
+          ><span data-icon="bookmark"></span>Saved<span id="count" hidden></span
+        ></a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div class="wrap">
+          <div class="eyebrow">The Isle: Evrima</div>
+          <h1 id="title">Dinosaur Index</h1>
+          <label class="search"
+            ><span data-icon="search"></span
+            ><input
+              type="search"
+              id="search"
+              autocomplete="off"
+              aria-label="Search dinosaurs"
+              placeholder="Search dinosaurs…"
+            /><kbd>/</kbd></label
+          >
+        </div>
+      </section>
+      <div class="wrap">
+        <div class="toolbar">
+          <div id="filters" role="group" aria-label="Filter entries"></div>
+          <div class="options">
+            <button id="compare" class="compare-button" aria-haspopup="dialog" hidden>
+              <span data-icon="compare"></span>Compare
+            </button>
+            <select id="restriction" aria-label="Filter by restriction" hidden></select>
+            <label class="sort"
+              ><span data-icon="sort"></span
+              ><select id="sort" aria-label="Sort entries"></select
+              ><span data-icon="down"></span
+            ></label>
+            <div class="layouts" role="group" aria-label="Layout">
+              <button
+                type="button"
+                data-layout="grid"
+                data-icon="grid"
+                aria-label="Grid view"
+                title="Grid view"
+                aria-pressed="true"
+              ></button>
+              <button
+                type="button"
+                data-layout="list"
+                data-icon="list"
+                aria-label="List view"
+                title="List view"
+                aria-pressed="false"
+              ></button>
+            </div>
+          </div>
+        </div>
+        <p id="link-warning" role="status" hidden>
+          This link needs at least two different dinosaurs. Select them below to start a comparison.
+        </p>
+        <div id="results" class="sr-only" role="status"></div>
+        <div id="entries"></div>
+        <section id="empty" hidden>
+          <h2></h2>
+          <p></p>
+          <button type="button">Clear filters</button>
+        </section>
+        <aside id="comparison-tray" aria-label="Selected dinosaurs" hidden>
+          <div id="picks"></div>
+          <button id="clear-picks" aria-label="Clear comparison">Clear</button>
+          <button id="compare-picks" aria-haspopup="dialog"></button>
+        </aside>
+        <noscript>Enable JavaScript to browse the local field guide.</noscript>
+      </div>
+    </main>
+    <footer class="wrap">
+      Unofficial field guide · Data and images from
+      <a href="https://www.theisle-game.com/en">theisle-game.com</a>
+    </footer>
+    <dialog id="detail" aria-labelledby="detail-title">
+      <div class="detail-bar">
+        <button data-action="previous" data-icon="left" aria-label="Previous entry"></button>
+        <button data-action="next" data-icon="right" aria-label="Next entry"></button>
+        <button data-action="compare" class="compare-button" aria-haspopup="dialog">
+          <span data-icon="compare"></span>Compare
+        </button>
+        <button data-action="save" data-icon="bookmark"></button>
+        <button data-action="close" data-icon="close" aria-label="Close" autofocus></button>
+      </div>
+      <div id="contents"></div>
+    </dialog>
+    <dialog id="comparison" aria-labelledby="comparison-title">
+      <div class="detail-bar">
+        <h2 id="comparison-title">Compare dinosaurs</h2>
+        <label class="compare-button add-dinosaur">
+          <span data-icon="plus"></span>
+          <span>Add<span> dinosaur</span></span>
+          <select id="add-dinosaur" aria-label="Add dinosaur">
+            <option value="" disabled selected>Add dinosaur</option>
+          </select>
+        </label>
+        <button id="copy-link" class="compare-button" aria-label="Copy comparison link" title="Copy comparison link">
+          <span data-icon="link"></span><span>Copy link</span>
+        </button>
+        <button id="close-comparison" data-icon="close" aria-label="Close comparison" autofocus></button>
+      </div>
+      <div id="copy-status" class="sr-only" role="status"></div>
+      <label id="manual-link" hidden>
+        Copy this link to share the comparison:
+        <input type="text" readonly />
+      </label>
+      <div class="comparison-scroll" role="region" aria-label="Dinosaur statistics" tabindex="0">
+        <table aria-labelledby="comparison-title">
+          <thead>
+            <tr>
+              <th scope="col">Species</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="comparison-footer">
+        <p>Shading marks the highest known value. Ranges use their upper limits.</p>
+        <div id="column-controls" hidden>
+          <button data-icon="left" aria-label="Scroll comparison left"></button>
+          <span id="column-count"></span>
+          <button data-icon="right" aria-label="Scroll comparison right"></button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
