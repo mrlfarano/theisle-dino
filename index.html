@@ -140,12 +140,28 @@
         </table>
       </div>
       <div class="comparison-footer">
-        <p>Shading marks the highest known value. Ranges use their upper limits.</p>
+        <p>Shading marks the highest known value. Ranges use their upper limits.<span id="comparison-estimates"></span></p>
         <div id="column-controls" hidden>
           <button data-icon="left" aria-label="Scroll comparison left"></button>
           <span id="column-count"></span>
           <button data-icon="right" aria-label="Scroll comparison right"></button>
         </div>
+      </div>
+    </dialog>
+    <dialog id="mutation-editor" aria-labelledby="editor-name">
+      <div class="detail-bar">
+        <span data-icon="dna"></span>
+        <h2 id="editor-name"></h2>
+        <button data-icon="close" aria-label="Close mutation editor" autofocus></button>
+      </div>
+      <div class="editor-body">
+        <p>Pick up to three mutations. Options match the dinosaur’s diet and known slot rules.</p>
+        <div id="mutation-slots"></div>
+        <div id="mutation-preview" aria-live="polite"></div>
+      </div>
+      <div class="editor-actions">
+        <button id="reset-mutations">Reset mutations</button>
+        <button id="finish-mutations">Done</button>
       </div>
     </dialog>
   </body>

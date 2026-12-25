@@ -1164,6 +1164,170 @@ label.compare-button {
 .info details li {
   margin-bottom: 6px;
 }
+.edit-build {
+  display: flex;
+  width: 100%;
+  padding: 9px 12px;
+  gap: 7px;
+  color: var(--ink);
+  background: #edf2eb;
+  border: 1px solid #bdcfc0;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.edit-build:hover {
+  background: #dce8db;
+}
+.edit-build span {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.edit-build svg:last-child {
+  width: 14px;
+}
+.build-row td {
+  vertical-align: top;
+}
+.effects {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  color: var(--ink);
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.effects li + li {
+  margin-top: 7px;
+}
+.effects span {
+  display: block;
+  font-weight: 450;
+  color: var(--sub);
+}
+.adjusted {
+  color: #21644a;
+  font-weight: 750;
+}
+small.baseline {
+  display: block;
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 500;
+  margin: 2px 0 0;
+}
+#editor-name {
+  font-size: 23px;
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+#mutation-editor .detail-bar button {
+  flex-shrink: 0;
+}
+.editor-body {
+  padding: 18px 22px;
+  font-size: 14px;
+}
+.editor-body > p,
+.editor-body small {
+  color: var(--sub);
+}
+.slot {
+  margin: 16px 0;
+}
+.slot label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.slot label span {
+  color: var(--sub);
+  font-weight: 500;
+  font-size: 12px;
+}
+.slot select {
+  display: block;
+  width: 100%;
+  height: 42px;
+  font-size: 16px;
+  color: var(--ink);
+  border: 1px solid #aebdb0;
+  border-radius: 8px;
+}
+.slot div:not(:empty) {
+  padding: 7px 4px 0;
+}
+.slot small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+}
+#mutation-preview {
+  background: #edf2eb;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+#mutation-preview h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+#mutation-preview dl {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+#mutation-preview dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+#mutation-preview dd {
+  text-align: right;
+  margin: 0;
+}
+#mutation-preview small {
+  font-size: 12px;
+}
+.editor-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 22px;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 650;
+}
+#finish-mutations {
+  background: var(--ink);
+  color: white;
+  border-radius: 9px;
+  padding: 10px 24px;
+}
+@media (max-width: 680px) {
+  .edit-build {
+    padding: 7px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .edit-build svg {
+    width: 16px;
+  }
+  .editor-body {
+    padding: 14px;
+  }
+  #editor-name {
+    font-size: 20px;
+  }
+}
 @media (min-width: 1800px) {
   .hero {
     background-size: cover;

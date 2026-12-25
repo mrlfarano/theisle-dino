@@ -46,6 +46,11 @@ const manualLink = $('#manual-link');
 const comparisonPrefix = '#compare=';
 let copyTimer;
 const compared = [];
+const editor = $('#mutation-editor');
+const builds = new Map();
+const emptyBuild = [null, null, null];
+const buildFor = (d) => builds.get(d.id) || emptyBuild;
+let editing, growthBySlot;
 const tray = $('#comparison-tray');
 const picks = $('#picks');
 const sort = $('#sort');
@@ -89,15 +94,20 @@ function renderFilters(items) {
 function displayPage() {
   const hash = location.hash.slice(1);
   page = Object.hasOwn(pages, hash) ? hash : 'dinosaurs';
+  editor.close();
   comparison.close();
   modal.close();
   const shared = location.hash.startsWith(comparisonPrefix);
   if (shared) {
-    const ids = new URLSearchParams(hash).get('compare').split(',');
+    const params = new URLSearchParams(hash);
+    const ids = params.get('compare').split(',');
     const roster = new Map(dinosaurs.map((d) => [d.id, d]));
     compared.length = 0;
     for (const id of new Set(ids)) {
-      if (roster.has(id)) compared.push(roster.get(id));
+      const species = roster.get(id);
+      if (!species) continue;
+      compared.push(species);
+      setBuild(species, (params.get(id) || '').split(',', emptyBuild.length));
     }
     if (compared.length < 2) history.replaceState(null, '', '#dinosaurs');
   }
@@ -300,9 +310,157 @@ function extraStats(stats) {
   );
 }
 
+function eligible(d, m, slot) {
+  const diet = m.restriction?.toLowerCase();
+  return (!diets.includes(diet) || d.diet === diet) && (!m.slots || m.slots.includes(slot));
+}
+
+function setBuild(d, ids) {
+  const build = [...emptyBuild];
+  for (const [index, id] of ids.entries()) {
+    if (!id || index >= build.length) continue;
+    const mutation = mutations.find((m) => m.id === id);
+    if (mutation && eligible(d, mutation, index + 1) && !build.includes(mutation)) {
+      build[index] = mutation;
+    }
+  }
+  if (build.some(Boolean)) builds.set(d.id, build);
+  else builds.delete(d.id);
+}
+
+const modifiers = {
+  'accelerated-prey-drive': 'Damage to low-health targets',
+  'cellular-regeneration': 'Health recovery',
+  'congenital-hypoalgesia': 'Damage from larger species',
+  'efficient-digestion': 'Food consumption',
+  'epidermal-fibrosis': 'Bleed resistance',
+  'featherweight': 'Track fading speed',
+  hemomania: 'Damage to bleeding targets',
+  hydrodynamic: 'Swim speed',
+  'hydro-regenerative': 'Health recovery in rain',
+  'increased-inspiratory-capacity': 'Oxygen capacity',
+  'infrasound-communication': 'Chat noise',
+  nocturnal: 'Night speed & recovery',
+  osteosclerosis: 'Fracture resistance',
+  'photosynthetic-regeneration': 'Daytime stamina recovery',
+  'photosynthetic-tissue': 'Day speed & recovery',
+  'submerged-optical-retention': 'Underwater visibility',
+  'sustained-hydration': 'Water consumption',
+  truculency: 'Kick dislodge chance',
+};
+const reductions = new Set([
+  'congenital-hypoalgesia', 'efficient-digestion', 'infrasound-communication', 'sustained-hydration',
+]);
+
+function effectText(m) {
+  if (modifiers[m.id]) return `${modifiers[m.id]} ${reductions.has(m.id) ? '−' : '+'}${amount(m)}`;
+  if (m.value == null) return m.effect;
+  return `${m.effect} (${amount(m)}${m.unit ? '' : ', unit unspecified'})`;
+}
+
+// Only project effects with a matching baseline. Each condition is independent.
+const projections = [
+  ['nocturnal', 'Night run speed', (d) => d.speedKmh, ' km/h'],
+  ['photosynthetic-tissue', 'Day run speed', (d) => d.speedKmh, ' km/h'],
+  ['accelerated-prey-drive', 'Bite vs. low health', (d) => d.biteForce, ''],
+  ['hemomania', 'Bite vs. bleeding', (d) => d.biteForce, ''],
+  ['hydrodynamic', 'Surface swim speed', (d) => d.additionalStats.surface?.speedKmh, ' km/h'],
+  ['hydrodynamic', 'Underwater speed', (d) => d.additionalStats.underwater?.speedKmh, ' km/h'],
+  ['increased-inspiratory-capacity', 'Breath duration', (d) => d.additionalStats.underwaterBreathSeconds, ' s'],
+];
+
+function activeProjections(species) {
+  const ids = new Set(species.flatMap(buildFor).filter(Boolean).map((m) => m.id));
+  return projections.filter(([id, , base]) =>
+    ids.has(id) && species.some((d) => base(d) != null && buildFor(d).some((m) => m?.id === id)),
+  );
+}
+
+function estimateNote(active) {
+  if (!active.length) return '';
+  const bite = active.some(([id]) => id === 'hemomania' || id === 'accelerated-prey-drive');
+  return 'Estimates apply each bonus separately.' +
+    (bite ? ' Bite estimates use bite force as a proxy, not actual damage.' : '');
+}
+
+function estimatedStats(d, active) {
+  return active.map(([id, label, base, unit]) => {
+    const value = base(d);
+    if (value == null) return [label, 'Not listed'];
+    const bounds = typeof value === 'number' ? { min: value, max: value } : value;
+    const initial = range(bounds) + unit;
+    const mutation = buildFor(d).find((m) => m?.id === id);
+    if (!mutation) return [label, initial, bounds.max];
+    const adjusted = (n) => Number((n * (1 + mutation.value / 100)).toFixed(2));
+    const result = range(bounds, adjusted) + unit;
+    return [
+      label,
+      `<span class="adjusted">${result}</span><small class="baseline">Base ${initial} · +${amount(mutation)}</small>`,
+      adjusted(bounds.max),
+    ];
+  });
+}
+
+function mutationControl(d) {
+  const chosen = buildFor(d).filter(Boolean);
+  const selections = chosen.map((m) =>
+    `<li><strong>${m.name}</strong><span>${effectText(m)}</span></li>`,
+  ).join('');
+  return `<button class="edit-build" data-species="${d.id}" aria-haspopup="dialog" aria-label="Edit mutations for ${d.name}">
+    ${icon('dna')} Mutations <span>${chosen.length}/3</span>${icon('right')}</button>
+    ${chosen.length ? `<ul class="effects">${selections}</ul>` : ''}`;
+}
+
+function openEditor(d) {
+  editing = d;
+  $('#editor-name').textContent = `${d.name} mutations`;
+  $('#mutation-slots').innerHTML = emptyBuild.map((_, index) => {
+    const slot = index + 1;
+    const options = mutations.filter((m) => eligible(d, m, slot));
+    const groups = [false, true].map((hidden) => {
+      const items = options.filter((m) => m.hidden === hidden).map((m) => {
+        const restriction = m.restriction && !diets.includes(m.restriction.toLowerCase()) ? ` · ${m.restriction}` : '';
+        return `<option value="${m.id}">${m.name}${restriction}${m.slots ? '' : ' · slot unknown'}</option>`;
+      });
+      return items.length ? `<optgroup label="${hidden ? 'Requires unlock' : 'Standard'}">${items.join('')}</optgroup>` : '';
+    });
+    return `<div class="slot">
+      <label for="slot-${slot}">Slot ${slot} <span>${growthBySlot[slot]}% growth</span></label>
+      <select id="slot-${slot}" aria-describedby="effect-${slot}"><option value="">No mutation</option>${groups.join('')}</select>
+      <div id="effect-${slot}"></div></div>`;
+  }).join('');
+  updateEditor();
+  editor.showModal();
+  editor.scrollTop = 0;
+}
+
+function updateEditor() {
+  if (comparison.open) syncComparisonUrl();
+  const build = buildFor(editing);
+  $('#reset-mutations').disabled = !build.some(Boolean);
+  editor.querySelectorAll('select').forEach((select, i) => {
+    const m = build[i];
+    select.value = m?.id || '';
+    for (const option of select.options) {
+      option.disabled = !option.selected && build.some((other) => other?.id === option.value);
+    }
+    const tags = [m?.restriction, m && !m.slots && 'Slot not confirmed'].filter(Boolean);
+    select.nextElementSibling.innerHTML = m ? `
+      <strong>${effectText(m)}</strong>
+      ${modifiers[m.id] ? `<p>${m.effect}</p>` : ''}
+      ${tags.length ? `<small>${tags.join(' · ')}</small>` : ''}
+      ${m.unlock ? `<small>Unlock${m.unlock.speculative ? ' (unconfirmed)' : ''}: ${m.unlock.condition}</small>` : ''}` : '';
+  });
+  const active = activeProjections([editing]);
+  $('#mutation-preview').innerHTML = active.length
+    ? `<h3>Estimated stats</h3>${facts(estimatedStats(editing, active))}<small>${estimateNote(active)}</small>`
+    : 'Effects without a known base value or formula are shown as modifiers, not added to base stats.';
+}
+
 // Label, display value, maximum for ranking, and lower bound when the maximum is unknown.
-function dinosaurStats(d) {
+function dinosaurStats(d, active) {
   return [
+    ...estimatedStats(d, active),
     ['Weight', `${number(d.weightKg)} kg`, d.weightKg],
     ['Run speed', `${range(d.speedKmh)} km/h`, d.speedKmh.max],
     ['Bite force', range(d.biteForce), d.biteForce.max],
@@ -390,13 +548,23 @@ async function copyComparisonLink() {
   copyTimer = setTimeout(resetCopyStatus, 2000);
 }
 
-function renderComparison() {
-  const hash = comparisonPrefix + compared.map((d) => d.id).join(',');
+function syncComparisonUrl() {
+  let hash = comparisonPrefix + compared.map((d) => d.id).join(',');
+  for (const d of compared) {
+    const build = builds.get(d.id);
+    if (build) hash += `&${d.id}=${build.map((m) => m?.id).join(',')}`;
+  }
   if (location.hash !== hash) history.replaceState(null, '', hash);
+}
+
+function renderComparison() {
+  syncComparisonUrl();
   $('#link-warning').hidden = true;
   resetCopyStatus();
   renderComparisonHead();
-  const columns = compared.map(dinosaurStats);
+  const active = activeProjections(compared);
+  $('#comparison-estimates').textContent = active.length ? ` ${estimateNote(active)}` : '';
+  const columns = compared.map((d) => dinosaurStats(d, active));
   const rows = columns[0].map(([label], i) => {
     const stats = columns.map((column) => column[i]);
     if (stats.every(([, value]) => value == null)) return '';
@@ -411,7 +579,9 @@ function renderComparison() {
   });
   const diets = compared.map((d) => `<td>${dietLabel(d)}</td>`);
   const notes = compared.map((d) => `<td>${dinosaurNotes(d)}</td>`);
-  comparison.querySelector('tbody').innerHTML = `<tr><th scope="row">Diet</th>${diets.join('')}</tr>${rows.join('')}
+  const controls = compared.map((d) => `<td>${mutationControl(d)}</td>`);
+  comparison.querySelector('tbody').innerHTML = `<tr class="build-row"><th scope="row">Mutations</th>${controls.join('')}</tr>
+    <tr><th scope="row">Diet</th>${diets.join('')}</tr>${rows.join('')}
     <tr class="comparison-notes"><th scope="row">Details</th>${notes.join('')}</tr>`;
 }
 
@@ -432,9 +602,12 @@ function showComparison(first) {
 }
 
 function dinosaurDetails(d) {
+  const active = activeProjections([d]);
   return `<img src="${d.images.portraitDe || d.images.portrait}" alt="${d.name}">
     <div class="info">${dietLabel(d)}<h2 id="detail-title">${d.name}</h2>
-    ${facts(dinosaurStats(d))}
+    ${mutationControl(d)}
+    ${facts(dinosaurStats(d, active))}
+    ${active.length ? `<small>${estimateNote(active)}</small>` : ''}
     ${dinosaurNotes(d)}
     <a href="${d.sources.en.url}" target="_blank" rel="noopener">Species guide ↗</a></div>`;
 }
@@ -472,6 +645,24 @@ function connectControls() {
   window.addEventListener('hashchange', displayPage);
   $('#compare').onclick = $('#compare-picks').onclick = () => showComparison();
   copyLink.onclick = copyComparisonLink;
+  editor.onchange = () => {
+    const choices = [...editor.querySelectorAll('select')].map((select) => select.value);
+    setBuild(editing, choices);
+    updateEditor();
+  };
+  $('#reset-mutations').onclick = () => {
+    builds.delete(editing.id);
+    updateEditor();
+  };
+  editor.onclick = (event) => {
+    if (event.target === editor || event.target.closest('#finish-mutations, .detail-bar button')) editor.close();
+  };
+  editor.onclose = () => {
+    if (modal.open && current === editing) $('#contents').innerHTML = dinosaurDetails(current);
+    if (comparison.open) renderComparison();
+    const parent = comparison.open ? comparison : modal;
+    parent.querySelector(`[data-species="${editing.id}"]`)?.focus({ preventScroll: true });
+  };
   comparison.onclose = () => {
     if (comparison.open) return;
     if (location.hash.startsWith(comparisonPrefix)) history.replaceState(null, '', `#${page}`);
@@ -509,6 +700,8 @@ function connectControls() {
     }
   };
   comparison.onclick = (event) => {
+    const edit = event.target.closest('.edit-build');
+    if (edit) return openEditor(compared.find((d) => d.id === edit.dataset.species));
     if (event.target === comparison || event.target.closest('#close-comparison')) comparison.close();
     const remove = event.target.closest('.comparison-photo button');
     if (!remove) return;
@@ -544,6 +737,7 @@ function connectControls() {
     else showDetail(item);
   };
   modal.onclick = (event) => {
+    if (event.target.closest('.edit-build')) return openEditor(current);
     const action = event.target.closest('button')?.dataset.action;
     if (action === 'previous') step(-1);
     if (action === 'next') step(1);
@@ -555,7 +749,7 @@ function connectControls() {
     if (page === 'saved' && visible.some((item) => !saved.has(item.id))) displaySaved();
   };
   document.addEventListener('keydown', (e) => {
-    if (comparison.open) return;
+    if (editor.open || comparison.open) return;
     if (modal.open) {
       if (e.key === 'ArrowRight') step(1);
       if (e.key === 'ArrowLeft') step(-1);
@@ -576,6 +770,7 @@ async function start() {
   const [species, traits] = await Promise.all([load('dinosaurs'), load('mutations')]);
   dinosaurs = species.dinosaurs.sort(byName);
   mutations = traits.mutations;
+  growthBySlot = traits.slotGrowthPercent;
   mutationSource = traits.source.url;
   for (const d of dinosaurs) addDinosaur.add(new Option(d.name, d.id));
   restriction.add(new Option('Restrictions', ''));
