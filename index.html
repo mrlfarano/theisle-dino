@@ -76,7 +76,7 @@
           </div>
         </div>
         <p id="link-warning" role="status" hidden>
-          This link needs at least two different dinosaurs. Select them below to start a comparison.
+          This link needs two dinosaurs or two builds for one dinosaur. Open a profile to compare builds.
         </p>
         <div id="results" class="sr-only" role="status"></div>
         <div id="entries"></div>
@@ -119,10 +119,21 @@
             <option value="" disabled selected>Add dinosaur</option>
           </select>
         </label>
+        <button id="add-build" class="compare-button" aria-label="Add build" hidden>
+          <span data-icon="plus"></span><span>Add<span> build</span></span>
+        </button>
         <button id="copy-link" class="compare-button" aria-label="Copy comparison link" title="Copy comparison link">
           <span data-icon="link"></span><span>Copy link</span>
         </button>
         <button id="close-comparison" data-icon="close" aria-label="Close comparison" autofocus></button>
+      </div>
+      <div id="build-intro" hidden>
+        <span class="build-photo" aria-hidden="true"></span>
+        <div>
+          <h3 id="build-species"></h3>
+          <p>Choose saved builds or edit each column independently.</p>
+        </div>
+        <button id="back-comparison" class="compare-button">Back to dinosaurs</button>
       </div>
       <div id="copy-status" class="sr-only" role="status"></div>
       <label id="manual-link" hidden>
@@ -135,6 +146,7 @@
             <tr>
               <th scope="col">Species</th>
             </tr>
+            <tr id="build-head" hidden></tr>
           </thead>
           <tbody></tbody>
         </table>

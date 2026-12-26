@@ -45,6 +45,11 @@ const addDinosaur = $('#add-dinosaur');
 const copyLink = $('#copy-link');
 const manualLink = $('#manual-link');
 const comparisonPrefix = '#compare=';
+const buildPrefix = '#builds=';
+const buildHead = $('#build-head');
+const addBuild = $('#add-build');
+let buildColumns = null;
+let editingColumn;
 let copyTimer;
 const compared = [];
 const editor = $('#mutation-editor');
@@ -103,8 +108,19 @@ function displayPage() {
   editor.close();
   comparison.close();
   modal.close();
+  buildColumns = null;
+  const sharedBuilds = location.hash.startsWith(buildPrefix);
   const shared = location.hash.startsWith(comparisonPrefix);
-  if (shared) {
+  if (sharedBuilds) {
+    const params = new URLSearchParams(hash);
+    const species = dinosaurs.find((d) => d.id === params.get('builds'));
+    const slots = params.getAll('slots');
+    if (species && slots.length >= 2) {
+      buildColumns = slots.map((value) => ({
+        species, build: resolveBuild(species, value.split(',', emptyBuild.length)),
+      }));
+    } else history.replaceState(null, '', '#dinosaurs');
+  } else if (shared) {
     const params = new URLSearchParams(hash);
     const ids = params.get('compare').split(',');
     const roster = new Map(dinosaurs.map((d) => [d.id, d]));
@@ -117,7 +133,7 @@ function displayPage() {
     }
     if (compared.length < 2) history.replaceState(null, '', '#dinosaurs');
   }
-  $('#link-warning').hidden = !shared || compared.length >= 2;
+  $('#link-warning').hidden = sharedBuilds ? !!buildColumns : !shared || compared.length >= 2;
   $('#compare').hidden = page !== 'dinosaurs';
   document.title = `Isle Atlas — ${pages[page]}`;
   $('#title').textContent = pages[page];
@@ -139,7 +155,8 @@ function displayPage() {
   renderFilters(collection());
   render();
   window.scrollTo(0, 0);
-  if (shared && compared.length >= 2) showComparison();
+  if (buildColumns) showBuildComparison();
+  else if (shared && compared.length >= 2) showComparison();
 }
 
 function saveLabel(item) {
@@ -321,7 +338,7 @@ function eligible(d, m, slot) {
   return (!diets.includes(diet) || d.diet === diet) && (!m.slots || m.slots.includes(slot));
 }
 
-function setBuild(d, ids) {
+function resolveBuild(d, ids) {
   const build = [...emptyBuild];
   for (const [index, id] of ids.entries()) {
     if (!id || index >= build.length) continue;
@@ -330,6 +347,11 @@ function setBuild(d, ids) {
       build[index] = mutation;
     }
   }
+  return build;
+}
+
+function setBuild(d, ids) {
+  const build = resolveBuild(d, ids);
   if (build.some(Boolean)) builds.set(d.id, build);
   else builds.delete(d.id);
 }
@@ -375,10 +397,13 @@ const projections = [
   ['increased-inspiratory-capacity', 'Breath duration', (d) => d.additionalStats.underwaterBreathSeconds, ' s'],
 ];
 
-function activeProjections(species) {
-  const ids = new Set(species.flatMap(buildFor).filter(Boolean).map((m) => m.id));
+function profileColumn(species) {
+  return { species, build: buildFor(species) };
+}
+
+function activeProjections(columns) {
   return projections.filter(([id, , base]) =>
-    ids.has(id) && species.some((d) => base(d) != null && buildFor(d).some((m) => m?.id === id)),
+    columns.some(({ species, build }) => base(species) != null && build.some((m) => m?.id === id)),
   );
 }
 
@@ -389,13 +414,13 @@ function estimateNote(active) {
     (bite ? ' Bite estimates use bite force as a proxy, not actual damage.' : '');
 }
 
-function estimatedStats(d, active) {
+function estimatedStats(d, active, build) {
   return active.map(([id, label, base, unit]) => {
     const value = base(d);
     if (value == null) return [label, 'Not listed'];
     const bounds = typeof value === 'number' ? { min: value, max: value } : value;
     const initial = range(bounds) + unit;
-    const mutation = buildFor(d).find((m) => m?.id === id);
+    const mutation = build.find((m) => m?.id === id);
     if (!mutation) return [label, initial, bounds.max];
     const adjusted = (n) => Number((n * (1 + mutation.value / 100)).toFixed(2));
     const result = range(bounds, adjusted) + unit;
@@ -407,13 +432,15 @@ function estimatedStats(d, active) {
   });
 }
 
-function mutationControl(d) {
-  const chosen = buildFor(d).filter(Boolean);
+function mutationControl(d, build = buildFor(d), column = null) {
+  const chosen = build.filter(Boolean);
   const selections = chosen.map((m) =>
     `<li><strong>${m.name}</strong><span>${effectText(m)}</span></li>`,
   ).join('');
-  return `<button class="edit-build" data-species="${d.id}" aria-haspopup="dialog" aria-label="Edit mutations for ${d.name}">
+  const label = column === null ? d.name : `${d.name} build ${column + 1}`;
+  return `<button class="edit-build" data-species="${d.id}" aria-haspopup="dialog" aria-label="Edit mutations for ${label}">
     ${icon('dna')} Mutations <span>${chosen.length}/3</span>${icon('right')}</button>
+    ${column === null ? `<button class="compare-builds" data-species="${d.id}" aria-label="Compare builds for ${d.name}">${icon('compare')}Compare builds</button>` : ''}
     ${chosen.length ? `<ul class="effects">${selections}</ul>` : ''}`;
 }
 
@@ -435,8 +462,24 @@ function storeLibrary(items, active) {
   return true;
 }
 
-function currentSlots() {
-  return buildFor(editing).map((m) => m?.id || '');
+function editingBuild() {
+  return editingColumn ? editingColumn.build : buildFor(editing);
+}
+
+function applySlots(ids, name = '') {
+  if (editingColumn) {
+    editingColumn.build = resolveBuild(editing, ids);
+    editingColumn.name = name;
+  } else setBuild(editing, ids);
+}
+
+function matchesSlots(item, build) {
+  return item.slots.every((id, i) => id === (build[i]?.id || ''));
+}
+
+function selectedPreset(items, build, preferred) {
+  const named = items.find((item) => item.name === preferred);
+  return named && matchesSlots(named, build) ? named : items.find((item) => matchesSlots(item, build));
 }
 
 function matchingBuild() {
@@ -448,7 +491,7 @@ function updateSaveButton() {
   const existing = matchingBuild();
   const button = $('#save-build');
   button.textContent = existing ? 'Update build' : 'Save build';
-  button.disabled = !buildName.value.trim() || !builds.has(editing.id);
+  button.disabled = !buildName.value.trim() || !editingBuild().some(Boolean);
 }
 
 function showLibrary(name, message) {
@@ -468,23 +511,24 @@ function saveBuild(event) {
   const name = buildName.value.trim();
   const existing = matchingBuild();
   if (existing && existing.name !== savedBuilds.value && !confirm(`Replace “${existing.name}” for ${editing.name}?`)) return;
-  const entry = { name, slots: currentSlots() };
+  const entry = { name, slots: editingBuild().map((m) => m?.id || '') };
   const items = existing
     ? library.items.map((item) => item === existing ? entry : item)
     : [...library.items, entry];
-  if (storeLibrary(items, name)) {
+  if (storeLibrary(items, editingColumn ? library.active : name)) {
+    if (editingColumn) editingColumn.name = name;
     showLibrary(name, existing ? 'Build updated in this browser.' : 'Build saved in this browser.');
   }
 }
 
 function loadSavedBuild() {
   const item = library.items.find((item) => item.name === savedBuilds.value);
-  if (!storeLibrary(library.items, item.name)) {
+  if (!editingColumn && !storeLibrary(library.items, item.name)) {
     savedBuilds.value = '';
     $('#delete-build').disabled = true;
     return;
   }
-  setBuild(editing, item.slots);
+  applySlots(item.slots, item.name);
   showLibrary(item.name, 'Build loaded. Change the name to save a copy.');
   updateEditor();
 }
@@ -498,14 +542,15 @@ function deleteBuild() {
   }
 }
 
-function openEditor(d) {
+function openEditor(d, column = null) {
   editing = d;
+  editingColumn = column;
   library = readLibrary(d);
-  const active = library.items.find((item) => item.name === library.active);
-  const ids = currentSlots();
-  const applied = active && active.slots.every((id, i) => id === ids[i]);
-  showLibrary(applied ? active.name : '', applied ? 'Change the name to save a copy.' : 'Builds are saved in this browser.');
-  $('#editor-name').textContent = `${d.name} mutations`;
+  const active = column
+    ? selectedPreset(library.items, column.build, column.name)
+    : library.items.find((item) => item.name === library.active && matchesSlots(item, buildFor(d)));
+  showLibrary(active?.name || '', active ? 'Change the name to save a copy.' : 'Builds are saved in this browser.');
+  $('#editor-name').textContent = column ? `${d.name} · Build ${buildColumns.indexOf(column) + 1}` : `${d.name} mutations`;
   mutationSlots.innerHTML = emptyBuild.map((_, index) => {
     const slot = index + 1;
     const options = mutations.filter((m) => eligible(d, m, slot));
@@ -528,7 +573,7 @@ function openEditor(d) {
 
 function updateEditor() {
   if (comparison.open) syncComparisonUrl();
-  const build = buildFor(editing);
+  const build = editingBuild();
   $('#reset-mutations').disabled = !build.some(Boolean);
   mutationSlots.querySelectorAll('select').forEach((select, i) => {
     const m = build[i];
@@ -543,16 +588,16 @@ function updateEditor() {
       ${tags.length ? `<small>${tags.join(' · ')}</small>` : ''}
       ${m.unlock ? `<small>Unlock${m.unlock.speculative ? ' (unconfirmed)' : ''}: ${m.unlock.condition}</small>` : ''}` : '';
   });
-  const active = activeProjections([editing]);
+  const active = activeProjections([{ species: editing, build }]);
   $('#mutation-preview').innerHTML = active.length
-    ? `<h3>Estimated stats</h3>${facts(estimatedStats(editing, active))}<small>${estimateNote(active)}</small>`
+    ? `<h3>Estimated stats</h3>${facts(estimatedStats(editing, active, build))}<small>${estimateNote(active)}</small>`
     : 'Effects without a known base value or formula are shown as modifiers, not added to base stats.';
 }
 
 // Label, display value, maximum for ranking, and lower bound when the maximum is unknown.
-function dinosaurStats(d, active) {
+function dinosaurStats(d, active, build = buildFor(d)) {
   return [
-    ...estimatedStats(d, active),
+    ...estimatedStats(d, active, build),
     ['Weight', `${number(d.weightKg)} kg`, d.weightKg],
     ['Run speed', `${range(d.speedKmh)} km/h`, d.speedKmh.max],
     ['Bite force', range(d.biteForce), d.biteForce.max],
@@ -578,10 +623,57 @@ function updateColumnControls() {
   $('#column-controls [data-icon="right"]').disabled = scrollLeft >= end - 1;
 }
 
+function renderBuildHead() {
+  const species = buildColumns[0].species;
+  const { items } = readLibrary(species);
+  $('#build-species').textContent = species.name;
+  $('.build-photo').style.backgroundImage = `url("${speciesImage(species)}")`;
+  const current = buildFor(species);
+  const customProfile = current.some(Boolean) && !selectedPreset(items, current);
+  buildHead.innerHTML = '<th scope="col">Mutation build</th>';
+  buildColumns.forEach((column, i) => {
+    const cell = document.createElement('th');
+    cell.scope = 'col';
+    cell.innerHTML = `<div class="build-heading">Build ${i + 1}
+      <button aria-label="Remove build ${i + 1}" ${buildColumns.length === 2 ? 'hidden' : ''}>${icon('close')}</button>
+      </div><select aria-label="Choose build ${i + 1} for ${species.name}"></select>`;
+    const picker = cell.querySelector('select');
+    const preset = selectedPreset(items, column.build, column.name);
+    const profile = customProfile && column.build === current;
+    const custom = column.build.some(Boolean) && !profile && !preset;
+    if (custom) picker.add(new Option('Custom build', 'custom'));
+    picker.add(new Option('No mutations', 'base'));
+    if (customProfile) picker.add(new Option('Profile build', 'profile'));
+    items.forEach((item, index) => picker.add(new Option(item.name, String(index))));
+    picker.add(new Option('Edit mutations…', 'edit'));
+    const selected = preset ? String(items.indexOf(preset)) : profile ? 'profile' : custom ? 'custom' : 'base';
+    picker.value = selected;
+    picker.onchange = () => {
+      if (picker.value === 'edit') {
+        picker.value = selected;
+        return openEditor(species, column);
+      }
+      const item = items[picker.value];
+      column.build = item ? resolveBuild(species, item.slots)
+        : picker.value === 'profile' ? current : emptyBuild;
+      column.name = item?.name;
+      renderComparison();
+      buildHead.cells[i + 1].querySelector('select').focus({ preventScroll: true });
+    };
+    buildHead.append(cell);
+  });
+}
+
 function renderComparisonHead() {
+  const count = buildColumns ? buildColumns.length : compared.length;
+  comparison.style.setProperty('--columns', count);
+  $('#column-count').textContent = `${count} selected`;
+  $('#comparison-title').textContent = buildColumns ? 'Compare builds' : 'Compare dinosaurs';
+  comparisonHead.hidden = $('.add-dinosaur').hidden = !!buildColumns;
+  buildHead.hidden = addBuild.hidden = $('#build-intro').hidden = !buildColumns;
+  if (buildColumns) return renderBuildHead();
+  buildHead.replaceChildren();
   while (comparisonHead.cells.length > compared.length + 1) comparisonHead.deleteCell(-1);
-  comparison.style.setProperty('--columns', compared.length);
-  $('#column-count').textContent = `${compared.length} selected`;
   const selected = new Set(compared.map((d) => d.id));
   addDinosaur.value = '';
   addDinosaur.disabled = compared.length === dinosaurs.length;
@@ -641,10 +733,16 @@ async function copyComparisonLink() {
 }
 
 function syncComparisonUrl() {
-  let hash = comparisonPrefix + compared.map((d) => d.id).join(',');
-  for (const d of compared) {
-    const build = builds.get(d.id);
-    if (build) hash += `&${d.id}=${build.map((m) => m?.id).join(',')}`;
+  let hash;
+  if (buildColumns) {
+    hash = buildPrefix + buildColumns[0].species.id;
+    for (const { build } of buildColumns) hash += `&slots=${build.map((m) => m?.id).join(',')}`;
+  } else {
+    hash = comparisonPrefix + compared.map((d) => d.id).join(',');
+    for (const d of compared) {
+      const build = builds.get(d.id);
+      if (build) hash += `&${d.id}=${build.map((m) => m?.id).join(',')}`;
+    }
   }
   if (location.hash !== hash) history.replaceState(null, '', hash);
 }
@@ -654,9 +752,10 @@ function renderComparison() {
   $('#link-warning').hidden = true;
   resetCopyStatus();
   renderComparisonHead();
-  const active = activeProjections(compared);
+  const entries = buildColumns || compared.map(profileColumn);
+  const active = activeProjections(entries);
   $('#comparison-estimates').textContent = active.length ? ` ${estimateNote(active)}` : '';
-  const columns = compared.map((d) => dinosaurStats(d, active));
+  const columns = entries.map(({ species, build }) => dinosaurStats(species, active, build));
   const rows = columns[0].map(([label], i) => {
     const stats = columns.map((column) => column[i]);
     if (stats.every(([, value]) => value == null)) return '';
@@ -669,12 +768,31 @@ function renderComparison() {
     );
     return `<tr><th scope="row">${label}</th>${cells.join('')}</tr>`;
   });
-  const diets = compared.map((d) => `<td>${dietLabel(d)}</td>`);
-  const notes = compared.map((d) => `<td>${dinosaurNotes(d)}</td>`);
-  const controls = compared.map((d) => `<td>${mutationControl(d)}</td>`);
+  const controls = entries.map(({ species, build }, i) =>
+    `<td>${mutationControl(species, build, buildColumns ? i : null)}</td>`,
+  );
+  const dietRow = buildColumns ? '' : `<tr><th scope="row">Diet</th>${compared.map((d) => `<td>${dietLabel(d)}</td>`).join('')}</tr>`;
+  const notesRow = buildColumns ? '' : `<tr class="comparison-notes"><th scope="row">Details</th>${compared.map((d) => `<td>${dinosaurNotes(d)}</td>`).join('')}</tr>`;
   comparison.querySelector('tbody').innerHTML = `<tr class="build-row"><th scope="row">Mutations</th>${controls.join('')}</tr>
-    <tr><th scope="row">Diet</th>${diets.join('')}</tr>${rows.join('')}
-    <tr class="comparison-notes"><th scope="row">Details</th>${notes.join('')}</tr>`;
+    ${dietRow}${rows.join('')}${notesRow}`;
+}
+
+function nextBuildColumn(species) {
+  const { items } = readLibrary(species);
+  const unused = items.find((item) => !buildColumns.some(({ build }) => matchesSlots(item, build)));
+  return { species, build: unused ? resolveBuild(species, unused.slots) : emptyBuild, name: unused?.name };
+}
+
+function showBuildComparison(species) {
+  $('#back-comparison').hidden = !comparison.open || !species;
+  if (species) {
+    buildColumns = [profileColumn(species)];
+    buildColumns.push(nextBuildColumn(species));
+  }
+  renderComparison();
+  if (!comparison.open) comparison.showModal();
+  comparisonScroll.scrollTo(0, 0);
+  buildHead.cells[1].querySelector('select').focus({ preventScroll: true });
 }
 
 function showComparison(first) {
@@ -694,7 +812,7 @@ function showComparison(first) {
 }
 
 function dinosaurDetails(d) {
-  const active = activeProjections([d]);
+  const active = activeProjections([profileColumn(d)]);
   return `<img src="${d.images.portraitDe || d.images.portrait}" alt="${d.name}">
     <div class="info">${dietLabel(d)}<h2 id="detail-title">${d.name}</h2>
     ${mutationControl(d)}
@@ -746,16 +864,16 @@ function connectControls() {
   };
   mutationSlots.onchange = () => {
     const choices = [...mutationSlots.querySelectorAll('select')].map((select) => select.value);
-    setBuild(editing, choices);
+    applySlots(choices);
     savedBuilds.value = '';
     $('#delete-build').disabled = true;
-    buildStatus.textContent = 'Unsaved changes. Done applies them for this visit.';
+    buildStatus.textContent = editingColumn ? 'Done applies changes to this column only.' : 'Unsaved changes. Done applies them for this visit.';
     updateSaveButton();
     updateEditor();
   };
   $('#reset-mutations').onclick = () => {
-    if (library.active && !storeLibrary(library.items, null)) return;
-    builds.delete(editing.id);
+    if (!editingColumn && library.active && !storeLibrary(library.items, null)) return;
+    applySlots([]);
     showLibrary('', 'Slots cleared. Saved builds are unchanged.');
     updateEditor();
   };
@@ -763,14 +881,21 @@ function connectControls() {
     if (event.target === editor || event.target.closest('#finish-mutations, .detail-bar button')) editor.close();
   };
   editor.onclose = () => {
-    if (modal.open && current === editing) $('#contents').innerHTML = dinosaurDetails(current);
+    if (!editingColumn && modal.open && current === editing) $('#contents').innerHTML = dinosaurDetails(current);
     if (comparison.open) renderComparison();
     const parent = comparison.open ? comparison : modal;
-    parent.querySelector(`[data-species="${editing.id}"]`)?.focus({ preventScroll: true });
+    const button = editingColumn && buildColumns
+      ? comparison.querySelectorAll('.edit-build')[buildColumns.indexOf(editingColumn)]
+      : parent.querySelector(`.edit-build[data-species="${editing.id}"]`);
+    button?.focus({ preventScroll: true });
+    editingColumn = null;
   };
   comparison.onclose = () => {
     if (comparison.open) return;
-    if (location.hash.startsWith(comparisonPrefix)) history.replaceState(null, '', `#${page}`);
+    buildColumns = null;
+    if (location.hash.startsWith(comparisonPrefix) || location.hash.startsWith(buildPrefix)) {
+      history.replaceState(null, '', `#${page}`);
+    }
     syncSelection();
   };
   $('#clear-picks').onclick = () => {
@@ -792,9 +917,31 @@ function connectControls() {
     const button = event.target.closest('button');
     if (!button) return;
     const direction = button.dataset.icon === 'left' ? -1 : 1;
-    comparisonScroll.scrollBy(direction * comparisonHead.cells[1].getBoundingClientRect().width, 0);
+    const head = buildColumns ? buildHead : comparisonHead;
+    comparisonScroll.scrollBy(direction * head.cells[1].getBoundingClientRect().width, 0);
+  };
+  $('#back-comparison').onclick = () => {
+    buildColumns = null;
+    renderComparison();
+    comparisonScroll.scrollTo(0, 0);
+    comparisonHead.cells[1].querySelector('select').focus();
+  };
+  addBuild.onclick = () => {
+    buildColumns.push(nextBuildColumn(buildColumns[0].species));
+    renderComparison();
+    comparisonScroll.scrollTo(comparisonScroll.scrollWidth, 0);
+    buildHead.lastElementChild.querySelector('select').focus({ preventScroll: true });
+  };
+  buildHead.onclick = (event) => {
+    const remove = event.target.closest('button');
+    if (!remove) return;
+    const index = remove.closest('th').cellIndex;
+    buildColumns.splice(index - 1, 1);
+    renderComparison();
+    buildHead.cells[Math.min(index, buildColumns.length)].querySelector('select').focus();
   };
   comparison.onchange = ({ target }) => {
+    if (buildColumns) return;
     const species = dinosaurs.find((d) => d.id === target.value);
     if (target === addDinosaur) compared.push(species);
     else compared[target.closest('th').cellIndex - 1] = species;
@@ -805,8 +952,13 @@ function connectControls() {
     }
   };
   comparison.onclick = (event) => {
-    const edit = event.target.closest('.edit-build');
-    if (edit) return openEditor(compared.find((d) => d.id === edit.dataset.species));
+    const control = event.target.closest('.edit-build, .compare-builds');
+    if (control) {
+      const i = control.closest('td').cellIndex - 1;
+      if (buildColumns) return openEditor(buildColumns[i].species, buildColumns[i]);
+      if (control.matches('.compare-builds')) return showBuildComparison(compared[i]);
+      return openEditor(compared[i]);
+    }
     if (event.target === comparison || event.target.closest('#close-comparison')) comparison.close();
     const remove = event.target.closest('.comparison-photo button');
     if (!remove) return;
@@ -843,6 +995,7 @@ function connectControls() {
   };
   modal.onclick = (event) => {
     if (event.target.closest('.edit-build')) return openEditor(current);
+    if (event.target.closest('.compare-builds')) return showBuildComparison(current);
     const action = event.target.closest('button')?.dataset.action;
     if (action === 'previous') step(-1);
     if (action === 'next') step(1);

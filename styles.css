@@ -839,6 +839,71 @@ label.compare-button {
   margin-left: 0;
   white-space: nowrap;
 }
+.compare-builds {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 6px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.compare-builds svg {
+  width: 16px;
+}
+.compare-builds:hover,
+.build-heading button:hover {
+  background: #edf2eb;
+}
+#build-intro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.build-photo {
+  width: 84px;
+  height: 54px;
+  background: center / cover;
+  border-radius: 8px;
+}
+#build-intro h3 {
+  font-size: 22px;
+}
+#build-intro p {
+  font-size: 13px;
+  color: var(--sub);
+}
+#back-comparison {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.build-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: var(--sub);
+}
+.build-heading button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.build-heading svg {
+  width: 16px;
+}
+#comparison #build-head th {
+  padding-block: 8px 12px;
+}
 #manual-link,
 #link-warning {
   padding: 10px 16px;
@@ -1031,6 +1096,24 @@ label.compare-button {
     padding: 0 9px;
     gap: 4px;
   }
+  #build-intro {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  #build-intro h3 {
+    font-size: 18px;
+  }
+  #build-intro p {
+    font-size: 12px;
+  }
+  .build-photo {
+    display: none;
+  }
+  #back-comparison {
+    max-width: 96px;
+    font-size: 12px;
+  }
+  #add-build span span,
   .add-dinosaur span span,
   #copy-link span:last-child {
     display: none;
